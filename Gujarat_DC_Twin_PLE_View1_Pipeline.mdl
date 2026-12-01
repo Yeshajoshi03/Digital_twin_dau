@@ -1,0 +1,3184 @@
+{UTF-8}
+Digital demand=
+	Initial national demand*EXP(National demand growth*(Time-INITIAL TIME)+AI surge active*S4 extra demand growth*MAX(0, MIN(Time, S4 surge end year)-Policy start year))
+	~	MW
+	~	National demand level for data-centre capacity (outside driver). In S4 the growth rate is raised from the policy year until the surge end year.
+	|
+
+Rest of India attractiveness=
+	Base rest of India attractiveness
+	~	dmnl
+	~	Outside driver; constant in the baseline.
+	|
+
+Gujarat attractiveness=
+	XIDZ(((Zone attractiveness Z1*Operating capacity Z1)+(Zone attractiveness Z2*Operating capacity Z2)+(Zone attractiveness Z3*Operating capacity Z3)+(Zone attractiveness Z4*Operating capacity Z4)+(Zone attractiveness Z5*Operating capacity Z5)), ((Operating capacity Z1)+(Operating capacity Z2)+(Operating capacity Z3)+(Operating capacity Z4)+(Operating capacity Z5)), ((Zone attractiveness Z1)+(Zone attractiveness Z2)+(Zone attractiveness Z3)+(Zone attractiveness Z4)+(Zone attractiveness Z5))/5)
+	~	dmnl
+	~	Capacity-weighted mean of zone attractiveness (decision 8).
+	|
+
+Gujarat share of national intake=
+	MIN(0.9, Base Gujarat share*((Gujarat attractiveness/Rest of India attractiveness)/Initial attractiveness ratio)^Effect of Gujarat attractiveness on share)
+	~	dmnl
+	~	Equals the base share in 2026; moves as Gujarat becomes more or less attractive than the rest of India.
+	|
+
+Gujarat intake=
+	Digital demand*Gujarat share of national intake
+	~	MW
+	~	Demand level allocated to Gujarat.
+	|
+
+Zone share of intake Z1=
+	Relative zone pull Z1/((Relative zone pull Z1)+(Relative zone pull Z2)+(Relative zone pull Z3)+(Relative zone pull Z4)+(Relative zone pull Z5))
+	~	dmnl
+	~	Kutch. Share of Gujarat intake going to each zone.
+	|
+
+Zone share of intake Z2=
+	Relative zone pull Z2/((Relative zone pull Z1)+(Relative zone pull Z2)+(Relative zone pull Z3)+(Relative zone pull Z4)+(Relative zone pull Z5))
+	~	dmnl
+	~	North Gujarat and Ahmedabad. Share of Gujarat intake going to each zone.
+	|
+
+Zone share of intake Z3=
+	Relative zone pull Z3/((Relative zone pull Z1)+(Relative zone pull Z2)+(Relative zone pull Z3)+(Relative zone pull Z4)+(Relative zone pull Z5))
+	~	dmnl
+	~	Saurashtra. Share of Gujarat intake going to each zone.
+	|
+
+Zone share of intake Z4=
+	Relative zone pull Z4/((Relative zone pull Z1)+(Relative zone pull Z2)+(Relative zone pull Z3)+(Relative zone pull Z4)+(Relative zone pull Z5))
+	~	dmnl
+	~	Central Gujarat. Share of Gujarat intake going to each zone.
+	|
+
+Zone share of intake Z5=
+	Relative zone pull Z5/((Relative zone pull Z1)+(Relative zone pull Z2)+(Relative zone pull Z3)+(Relative zone pull Z4)+(Relative zone pull Z5))
+	~	dmnl
+	~	South Gujarat. Share of Gujarat intake going to each zone.
+	|
+
+Zone allocated demand Z1=
+	Gujarat intake*Zone share of intake Z1
+	~	MW
+	~	Kutch. 
+	|
+
+Zone allocated demand Z2=
+	Gujarat intake*Zone share of intake Z2
+	~	MW
+	~	North Gujarat and Ahmedabad. 
+	|
+
+Zone allocated demand Z3=
+	Gujarat intake*Zone share of intake Z3
+	~	MW
+	~	Saurashtra. 
+	|
+
+Zone allocated demand Z4=
+	Gujarat intake*Zone share of intake Z4
+	~	MW
+	~	Central Gujarat. 
+	|
+
+Zone allocated demand Z5=
+	Gujarat intake*Zone share of intake Z5
+	~	MW
+	~	South Gujarat. 
+	|
+
+Capacity gap Z1=
+	Zone allocated demand Z1-Operating capacity Z1-Under construction capacity Z1
+	~	MW
+	~	Kutch. Can be negative (overbuilt zone).
+	|
+
+Capacity gap Z2=
+	Zone allocated demand Z2-Operating capacity Z2-Under construction capacity Z2
+	~	MW
+	~	North Gujarat and Ahmedabad. Can be negative (overbuilt zone).
+	|
+
+Capacity gap Z3=
+	Zone allocated demand Z3-Operating capacity Z3-Under construction capacity Z3
+	~	MW
+	~	Saurashtra. Can be negative (overbuilt zone).
+	|
+
+Capacity gap Z4=
+	Zone allocated demand Z4-Operating capacity Z4-Under construction capacity Z4
+	~	MW
+	~	Central Gujarat. Can be negative (overbuilt zone).
+	|
+
+Capacity gap Z5=
+	Zone allocated demand Z5-Operating capacity Z5-Under construction capacity Z5
+	~	MW
+	~	South Gujarat. Can be negative (overbuilt zone).
+	|
+
+Investor interest Z1=
+	MIN(1, MAX(0, XIDZ(Capacity gap Z1, Zone allocated demand Z1, 0)))*(Weight gap+Weight attractiveness*Zone attractiveness Z1+Weight utilisation*Utilisation of built capacity Z1)
+	~	dmnl
+	~	Kutch. 0 to 1. No interest without a gap; the gap is scaled by zone demand and weighted up by attractiveness and utilisation.
+	|
+
+Investor interest Z2=
+	MIN(1, MAX(0, XIDZ(Capacity gap Z2, Zone allocated demand Z2, 0)))*(Weight gap+Weight attractiveness*Zone attractiveness Z2+Weight utilisation*Utilisation of built capacity Z2)
+	~	dmnl
+	~	North Gujarat and Ahmedabad. 0 to 1. No interest without a gap; the gap is scaled by zone demand and weighted up by attractiveness and utilisation.
+	|
+
+Investor interest Z3=
+	MIN(1, MAX(0, XIDZ(Capacity gap Z3, Zone allocated demand Z3, 0)))*(Weight gap+Weight attractiveness*Zone attractiveness Z3+Weight utilisation*Utilisation of built capacity Z3)
+	~	dmnl
+	~	Saurashtra. 0 to 1. No interest without a gap; the gap is scaled by zone demand and weighted up by attractiveness and utilisation.
+	|
+
+Investor interest Z4=
+	MIN(1, MAX(0, XIDZ(Capacity gap Z4, Zone allocated demand Z4, 0)))*(Weight gap+Weight attractiveness*Zone attractiveness Z4+Weight utilisation*Utilisation of built capacity Z4)
+	~	dmnl
+	~	Central Gujarat. 0 to 1. No interest without a gap; the gap is scaled by zone demand and weighted up by attractiveness and utilisation.
+	|
+
+Investor interest Z5=
+	MIN(1, MAX(0, XIDZ(Capacity gap Z5, Zone allocated demand Z5, 0)))*(Weight gap+Weight attractiveness*Zone attractiveness Z5+Weight utilisation*Utilisation of built capacity Z5)
+	~	dmnl
+	~	South Gujarat. 0 to 1. No interest without a gap; the gap is scaled by zone demand and weighted up by attractiveness and utilisation.
+	|
+
+Announcements Z1=
+	Investor interest Z1*Zone allocated demand Z1/Announcement response time
+	~	MW/Year
+	~	Kutch. New SFD flow into Announced pipeline.
+	|
+
+Announcements Z2=
+	Investor interest Z2*Zone allocated demand Z2/Announcement response time
+	~	MW/Year
+	~	North Gujarat and Ahmedabad. New SFD flow into Announced pipeline.
+	|
+
+Announcements Z3=
+	Investor interest Z3*Zone allocated demand Z3/Announcement response time
+	~	MW/Year
+	~	Saurashtra. New SFD flow into Announced pipeline.
+	|
+
+Announcements Z4=
+	Investor interest Z4*Zone allocated demand Z4/Announcement response time
+	~	MW/Year
+	~	Central Gujarat. New SFD flow into Announced pipeline.
+	|
+
+Announcements Z5=
+	Investor interest Z5*Zone allocated demand Z5/Announcement response time
+	~	MW/Year
+	~	South Gujarat. New SFD flow into Announced pipeline.
+	|
+
+Announced pipeline Z1=
+	INTEG (
+	Announcements Z1-Construction starts Z1, Initial announced pipeline Z1)
+	~	MW
+	~	Kutch. Stock.
+	|
+
+Announced pipeline Z2=
+	INTEG (
+	Announcements Z2-Construction starts Z2, Initial announced pipeline Z2)
+	~	MW
+	~	North Gujarat and Ahmedabad. Stock.
+	|
+
+Announced pipeline Z3=
+	INTEG (
+	Announcements Z3-Construction starts Z3, Initial announced pipeline Z3)
+	~	MW
+	~	Saurashtra. Stock.
+	|
+
+Announced pipeline Z4=
+	INTEG (
+	Announcements Z4-Construction starts Z4, Initial announced pipeline Z4)
+	~	MW
+	~	Central Gujarat. Stock.
+	|
+
+Announced pipeline Z5=
+	INTEG (
+	Announcements Z5-Construction starts Z5, Initial announced pipeline Z5)
+	~	MW
+	~	South Gujarat. Stock.
+	|
+
+Approval delay Z1=
+	Base approval delay Z1*(0.5+0.5*SMOOTHI(Construction starts Z1, Congestion averaging time, Congestion reference starts Z1)/Congestion reference starts Z1)*(MAX(SMOOTHI(Operating capacity Z1, Learning smoothing time, Initial operating capacity Z1), Learning reference capacity)/MAX(Initial operating capacity Z1, Learning reference capacity))^(LN(1-Learning effect on approval delay)/LN(2))
+	~	Year
+	~	Kutch. Rises with recent construction starts (congestion), falls as capacity builds up (learning, loop R5).
+	|
+
+Approval delay Z2=
+	Base approval delay Z2*(0.5+0.5*SMOOTHI(Construction starts Z2, Congestion averaging time, Congestion reference starts Z2)/Congestion reference starts Z2)*(MAX(SMOOTHI(Operating capacity Z2, Learning smoothing time, Initial operating capacity Z2), Learning reference capacity)/MAX(Initial operating capacity Z2, Learning reference capacity))^(LN(1-Learning effect on approval delay)/LN(2))
+	~	Year
+	~	North Gujarat and Ahmedabad. Rises with recent construction starts (congestion), falls as capacity builds up (learning, loop R5).
+	|
+
+Approval delay Z3=
+	Base approval delay Z3*(0.5+0.5*SMOOTHI(Construction starts Z3, Congestion averaging time, Congestion reference starts Z3)/Congestion reference starts Z3)*(MAX(SMOOTHI(Operating capacity Z3, Learning smoothing time, Initial operating capacity Z3), Learning reference capacity)/MAX(Initial operating capacity Z3, Learning reference capacity))^(LN(1-Learning effect on approval delay)/LN(2))
+	~	Year
+	~	Saurashtra. Rises with recent construction starts (congestion), falls as capacity builds up (learning, loop R5).
+	|
+
+Approval delay Z4=
+	Base approval delay Z4*(0.5+0.5*SMOOTHI(Construction starts Z4, Congestion averaging time, Congestion reference starts Z4)/Congestion reference starts Z4)*(MAX(SMOOTHI(Operating capacity Z4, Learning smoothing time, Initial operating capacity Z4), Learning reference capacity)/MAX(Initial operating capacity Z4, Learning reference capacity))^(LN(1-Learning effect on approval delay)/LN(2))
+	~	Year
+	~	Central Gujarat. Rises with recent construction starts (congestion), falls as capacity builds up (learning, loop R5).
+	|
+
+Approval delay Z5=
+	Base approval delay Z5*(0.5+0.5*SMOOTHI(Construction starts Z5, Congestion averaging time, Congestion reference starts Z5)/Congestion reference starts Z5)*(MAX(SMOOTHI(Operating capacity Z5, Learning smoothing time, Initial operating capacity Z5), Learning reference capacity)/MAX(Initial operating capacity Z5, Learning reference capacity))^(LN(1-Learning effect on approval delay)/LN(2))
+	~	Year
+	~	South Gujarat. Rises with recent construction starts (congestion), falls as capacity builds up (learning, loop R5).
+	|
+
+Construction starts Z1=
+	Announced pipeline Z1/Approval delay Z1*Infrastructure margin Z1
+	~	MW/Year
+	~	Kutch. Flow. Infrastructure margin (0 to 1) holds projects back when grid, water or land run short.
+	|
+
+Construction starts Z2=
+	Announced pipeline Z2/Approval delay Z2*Infrastructure margin Z2
+	~	MW/Year
+	~	North Gujarat and Ahmedabad. Flow. Infrastructure margin (0 to 1) holds projects back when grid, water or land run short.
+	|
+
+Construction starts Z3=
+	Announced pipeline Z3/Approval delay Z3*Infrastructure margin Z3
+	~	MW/Year
+	~	Saurashtra. Flow. Infrastructure margin (0 to 1) holds projects back when grid, water or land run short.
+	|
+
+Construction starts Z4=
+	Announced pipeline Z4/Approval delay Z4*Infrastructure margin Z4
+	~	MW/Year
+	~	Central Gujarat. Flow. Infrastructure margin (0 to 1) holds projects back when grid, water or land run short.
+	|
+
+Construction starts Z5=
+	Announced pipeline Z5/Approval delay Z5*Infrastructure margin Z5
+	~	MW/Year
+	~	South Gujarat. Flow. Infrastructure margin (0 to 1) holds projects back when grid, water or land run short.
+	|
+
+Under construction capacity Z1=
+	INTEG (
+	Construction starts Z1-Commissioning Z1, Initial under construction capacity Z1)
+	~	MW
+	~	Kutch. Stock.
+	|
+
+Under construction capacity Z2=
+	INTEG (
+	Construction starts Z2-Commissioning Z2, Initial under construction capacity Z2)
+	~	MW
+	~	North Gujarat and Ahmedabad. Stock.
+	|
+
+Under construction capacity Z3=
+	INTEG (
+	Construction starts Z3-Commissioning Z3, Initial under construction capacity Z3)
+	~	MW
+	~	Saurashtra. Stock.
+	|
+
+Under construction capacity Z4=
+	INTEG (
+	Construction starts Z4-Commissioning Z4, Initial under construction capacity Z4)
+	~	MW
+	~	Central Gujarat. Stock.
+	|
+
+Under construction capacity Z5=
+	INTEG (
+	Construction starts Z5-Commissioning Z5, Initial under construction capacity Z5)
+	~	MW
+	~	South Gujarat. Stock.
+	|
+
+Commissioning Z1=
+	DELAY3I(Construction starts Z1, Construction time+Equipment lead time, Initial under construction capacity Z1/(Construction time+Equipment lead time))
+	~	MW/Year
+	~	Kutch. Third-order delay; its internal content always equals Under construction capacity.
+	|
+
+Commissioning Z2=
+	DELAY3I(Construction starts Z2, Construction time+Equipment lead time, Initial under construction capacity Z2/(Construction time+Equipment lead time))
+	~	MW/Year
+	~	North Gujarat and Ahmedabad. Third-order delay; its internal content always equals Under construction capacity.
+	|
+
+Commissioning Z3=
+	DELAY3I(Construction starts Z3, Construction time+Equipment lead time, Initial under construction capacity Z3/(Construction time+Equipment lead time))
+	~	MW/Year
+	~	Saurashtra. Third-order delay; its internal content always equals Under construction capacity.
+	|
+
+Commissioning Z4=
+	DELAY3I(Construction starts Z4, Construction time+Equipment lead time, Initial under construction capacity Z4/(Construction time+Equipment lead time))
+	~	MW/Year
+	~	Central Gujarat. Third-order delay; its internal content always equals Under construction capacity.
+	|
+
+Commissioning Z5=
+	DELAY3I(Construction starts Z5, Construction time+Equipment lead time, Initial under construction capacity Z5/(Construction time+Equipment lead time))
+	~	MW/Year
+	~	South Gujarat. Third-order delay; its internal content always equals Under construction capacity.
+	|
+
+Operating capacity Z1=
+	INTEG (
+	Commissioning Z1-Retirement and refresh Z1, Initial operating capacity Z1)
+	~	MW
+	~	Kutch. Stock.
+	|
+
+Operating capacity Z2=
+	INTEG (
+	Commissioning Z2-Retirement and refresh Z2, Initial operating capacity Z2)
+	~	MW
+	~	North Gujarat and Ahmedabad. Stock.
+	|
+
+Operating capacity Z3=
+	INTEG (
+	Commissioning Z3-Retirement and refresh Z3, Initial operating capacity Z3)
+	~	MW
+	~	Saurashtra. Stock.
+	|
+
+Operating capacity Z4=
+	INTEG (
+	Commissioning Z4-Retirement and refresh Z4, Initial operating capacity Z4)
+	~	MW
+	~	Central Gujarat. Stock.
+	|
+
+Operating capacity Z5=
+	INTEG (
+	Commissioning Z5-Retirement and refresh Z5, Initial operating capacity Z5)
+	~	MW
+	~	South Gujarat. Stock.
+	|
+
+Retirement and refresh Z1=
+	Operating capacity Z1/Asset life
+	~	MW/Year
+	~	Kutch. Flow.
+	|
+
+Retirement and refresh Z2=
+	Operating capacity Z2/Asset life
+	~	MW/Year
+	~	North Gujarat and Ahmedabad. Flow.
+	|
+
+Retirement and refresh Z3=
+	Operating capacity Z3/Asset life
+	~	MW/Year
+	~	Saurashtra. Flow.
+	|
+
+Retirement and refresh Z4=
+	Operating capacity Z4/Asset life
+	~	MW/Year
+	~	Central Gujarat. Flow.
+	|
+
+Retirement and refresh Z5=
+	Operating capacity Z5/Asset life
+	~	MW/Year
+	~	South Gujarat. Flow.
+	|
+
+Gujarat operating capacity=
+	((Operating capacity Z1)+(Operating capacity Z2)+(Operating capacity Z3)+(Operating capacity Z4)+(Operating capacity Z5))
+	~	MW
+	~	KPI.
+	|
+
+Zone share of capacity Z1=
+	XIDZ(Operating capacity Z1, Gujarat operating capacity, 0)
+	~	dmnl
+	~	Kutch. KPI (new).
+	|
+
+Zone share of capacity Z2=
+	XIDZ(Operating capacity Z2, Gujarat operating capacity, 0)
+	~	dmnl
+	~	North Gujarat and Ahmedabad. KPI (new).
+	|
+
+Zone share of capacity Z3=
+	XIDZ(Operating capacity Z3, Gujarat operating capacity, 0)
+	~	dmnl
+	~	Saurashtra. KPI (new).
+	|
+
+Zone share of capacity Z4=
+	XIDZ(Operating capacity Z4, Gujarat operating capacity, 0)
+	~	dmnl
+	~	Central Gujarat. KPI (new).
+	|
+
+Zone share of capacity Z5=
+	XIDZ(Operating capacity Z5, Gujarat operating capacity, 0)
+	~	dmnl
+	~	South Gujarat. KPI (new).
+	|
+
+Chip and hardware availability=
+	Base chip availability
+	~	dmnl
+	~	Outside driver (index, 1 = no shortage).
+	|
+
+Equipment lead time=
+	Base equipment lead time
+	~	Year
+	~	Outside driver.
+	|
+
+IT hardware cost=
+	EXP(-IT hardware cost decline*(Time-INITIAL TIME))
+	~	dmnl
+	~	Index, 1 in 2026.
+	|
+
+AI share of load Z1=
+	MIN(0.8, AI share 2026+AI share growth*(Time-INITIAL TIME))
+	~	dmnl
+	~	Kutch. Outside driver. Already follows Wood Mackenzie (55 per cent AI-dedicated by 2030), so S4 does not change it.
+	|
+
+AI share of load Z2=
+	MIN(0.8, AI share 2026+AI share growth*(Time-INITIAL TIME))
+	~	dmnl
+	~	North Gujarat and Ahmedabad. Outside driver. Already follows Wood Mackenzie (55 per cent AI-dedicated by 2030), so S4 does not change it.
+	|
+
+AI share of load Z3=
+	MIN(0.8, AI share 2026+AI share growth*(Time-INITIAL TIME))
+	~	dmnl
+	~	Saurashtra. Outside driver. Already follows Wood Mackenzie (55 per cent AI-dedicated by 2030), so S4 does not change it.
+	|
+
+AI share of load Z4=
+	MIN(0.8, AI share 2026+AI share growth*(Time-INITIAL TIME))
+	~	dmnl
+	~	Central Gujarat. Outside driver. Already follows Wood Mackenzie (55 per cent AI-dedicated by 2030), so S4 does not change it.
+	|
+
+AI share of load Z5=
+	MIN(0.8, AI share 2026+AI share growth*(Time-INITIAL TIME))
+	~	dmnl
+	~	South Gujarat. Outside driver. Already follows Wood Mackenzie (55 per cent AI-dedicated by 2030), so S4 does not change it.
+	|
+
+Utilisation of built capacity Z1=
+	MIN(1, XIDZ(SMOOTHI(Chip and hardware availability*Operating capacity Z1, Hardware delivery lag, Chip and hardware availability*Initial operating capacity Z1), Operating capacity Z1, Chip and hardware availability))
+	~	dmnl
+	~	Kutch. hardware-supported capacity = chip availability x operating capacity delayed by the hardware delivery lag.
+	|
+
+Utilisation of built capacity Z2=
+	MIN(1, XIDZ(SMOOTHI(Chip and hardware availability*Operating capacity Z2, Hardware delivery lag, Chip and hardware availability*Initial operating capacity Z2), Operating capacity Z2, Chip and hardware availability))
+	~	dmnl
+	~	North Gujarat and Ahmedabad. hardware-supported capacity = chip availability x operating capacity delayed by the hardware delivery lag.
+	|
+
+Utilisation of built capacity Z3=
+	MIN(1, XIDZ(SMOOTHI(Chip and hardware availability*Operating capacity Z3, Hardware delivery lag, Chip and hardware availability*Initial operating capacity Z3), Operating capacity Z3, Chip and hardware availability))
+	~	dmnl
+	~	Saurashtra. hardware-supported capacity = chip availability x operating capacity delayed by the hardware delivery lag.
+	|
+
+Utilisation of built capacity Z4=
+	MIN(1, XIDZ(SMOOTHI(Chip and hardware availability*Operating capacity Z4, Hardware delivery lag, Chip and hardware availability*Initial operating capacity Z4), Operating capacity Z4, Chip and hardware availability))
+	~	dmnl
+	~	Central Gujarat. hardware-supported capacity = chip availability x operating capacity delayed by the hardware delivery lag.
+	|
+
+Utilisation of built capacity Z5=
+	MIN(1, XIDZ(SMOOTHI(Chip and hardware availability*Operating capacity Z5, Hardware delivery lag, Chip and hardware availability*Initial operating capacity Z5), Operating capacity Z5, Chip and hardware availability))
+	~	dmnl
+	~	South Gujarat. hardware-supported capacity = chip availability x operating capacity delayed by the hardware delivery lag.
+	|
+
+Skilled workforce Z1=
+	SMOOTHI(Workers per MW*Operating capacity Z1, Skills formation time, Workers per MW*Initial operating capacity Z1)
+	~	persons
+	~	Kutch. Smoothed index (decision 5).
+	|
+
+Skilled workforce Z2=
+	SMOOTHI(Workers per MW*Operating capacity Z2, Skills formation time, Workers per MW*Initial operating capacity Z2)
+	~	persons
+	~	North Gujarat and Ahmedabad. Smoothed index (decision 5).
+	|
+
+Skilled workforce Z3=
+	SMOOTHI(Workers per MW*Operating capacity Z3, Skills formation time, Workers per MW*Initial operating capacity Z3)
+	~	persons
+	~	Saurashtra. Smoothed index (decision 5).
+	|
+
+Skilled workforce Z4=
+	SMOOTHI(Workers per MW*Operating capacity Z4, Skills formation time, Workers per MW*Initial operating capacity Z4)
+	~	persons
+	~	Central Gujarat. Smoothed index (decision 5).
+	|
+
+Skilled workforce Z5=
+	SMOOTHI(Workers per MW*Operating capacity Z5, Skills formation time, Workers per MW*Initial operating capacity Z5)
+	~	persons
+	~	South Gujarat. Smoothed index (decision 5).
+	|
+
+Ecosystem maturity Z1=
+	SMOOTHI((1-Workforce weight)*MIN(1, Operating capacity Z1/Capacity for full ecosystem Z1)+Workforce weight*MIN(1, Skilled workforce Z1/(Workers per MW*Capacity for full ecosystem Z1)), Ecosystem build up time, Initial ecosystem maturity Z1)
+	~	dmnl
+	~	Kutch. Smoothed index, 0 to 1.
+	|
+
+Ecosystem maturity Z2=
+	SMOOTHI((1-Workforce weight)*MIN(1, Operating capacity Z2/Capacity for full ecosystem Z2)+Workforce weight*MIN(1, Skilled workforce Z2/(Workers per MW*Capacity for full ecosystem Z2)), Ecosystem build up time, Initial ecosystem maturity Z2)
+	~	dmnl
+	~	North Gujarat and Ahmedabad. Smoothed index, 0 to 1.
+	|
+
+Ecosystem maturity Z3=
+	SMOOTHI((1-Workforce weight)*MIN(1, Operating capacity Z3/Capacity for full ecosystem Z3)+Workforce weight*MIN(1, Skilled workforce Z3/(Workers per MW*Capacity for full ecosystem Z3)), Ecosystem build up time, Initial ecosystem maturity Z3)
+	~	dmnl
+	~	Saurashtra. Smoothed index, 0 to 1.
+	|
+
+Ecosystem maturity Z4=
+	SMOOTHI((1-Workforce weight)*MIN(1, Operating capacity Z4/Capacity for full ecosystem Z4)+Workforce weight*MIN(1, Skilled workforce Z4/(Workers per MW*Capacity for full ecosystem Z4)), Ecosystem build up time, Initial ecosystem maturity Z4)
+	~	dmnl
+	~	Central Gujarat. Smoothed index, 0 to 1.
+	|
+
+Ecosystem maturity Z5=
+	SMOOTHI((1-Workforce weight)*MIN(1, Operating capacity Z5/Capacity for full ecosystem Z5)+Workforce weight*MIN(1, Skilled workforce Z5/(Workers per MW*Capacity for full ecosystem Z5)), Ecosystem build up time, Initial ecosystem maturity Z5)
+	~	dmnl
+	~	South Gujarat. Smoothed index, 0 to 1.
+	|
+
+Solar capacity Z1=
+	Initial solar Z1+Solar additions Z1*(Time-INITIAL TIME)+RAMP(Solar additions Z1*(Renewable additions multiplier-1)*Renewable push zones Z1, Policy start year, FINAL TIME)
+	~	MW
+	~	Kutch. Outside driver; S3 raises additions from the policy year in Kutch and Saurashtra.
+	|
+
+Solar capacity Z2=
+	Initial solar Z2+Solar additions Z2*(Time-INITIAL TIME)+RAMP(Solar additions Z2*(Renewable additions multiplier-1)*Renewable push zones Z2, Policy start year, FINAL TIME)
+	~	MW
+	~	North Gujarat and Ahmedabad. Outside driver; S3 raises additions from the policy year in Kutch and Saurashtra.
+	|
+
+Solar capacity Z3=
+	Initial solar Z3+Solar additions Z3*(Time-INITIAL TIME)+RAMP(Solar additions Z3*(Renewable additions multiplier-1)*Renewable push zones Z3, Policy start year, FINAL TIME)
+	~	MW
+	~	Saurashtra. Outside driver; S3 raises additions from the policy year in Kutch and Saurashtra.
+	|
+
+Solar capacity Z4=
+	Initial solar Z4+Solar additions Z4*(Time-INITIAL TIME)+RAMP(Solar additions Z4*(Renewable additions multiplier-1)*Renewable push zones Z4, Policy start year, FINAL TIME)
+	~	MW
+	~	Central Gujarat. Outside driver; S3 raises additions from the policy year in Kutch and Saurashtra.
+	|
+
+Solar capacity Z5=
+	Initial solar Z5+Solar additions Z5*(Time-INITIAL TIME)+RAMP(Solar additions Z5*(Renewable additions multiplier-1)*Renewable push zones Z5, Policy start year, FINAL TIME)
+	~	MW
+	~	South Gujarat. Outside driver; S3 raises additions from the policy year in Kutch and Saurashtra.
+	|
+
+Wind capacity Z1=
+	Initial wind Z1+Wind additions Z1*(Time-INITIAL TIME)+RAMP(Wind additions Z1*(Renewable additions multiplier-1)*Renewable push zones Z1, Policy start year, FINAL TIME)
+	~	MW
+	~	Kutch. Outside driver.
+	|
+
+Wind capacity Z2=
+	Initial wind Z2+Wind additions Z2*(Time-INITIAL TIME)+RAMP(Wind additions Z2*(Renewable additions multiplier-1)*Renewable push zones Z2, Policy start year, FINAL TIME)
+	~	MW
+	~	North Gujarat and Ahmedabad. Outside driver.
+	|
+
+Wind capacity Z3=
+	Initial wind Z3+Wind additions Z3*(Time-INITIAL TIME)+RAMP(Wind additions Z3*(Renewable additions multiplier-1)*Renewable push zones Z3, Policy start year, FINAL TIME)
+	~	MW
+	~	Saurashtra. Outside driver.
+	|
+
+Wind capacity Z4=
+	Initial wind Z4+Wind additions Z4*(Time-INITIAL TIME)+RAMP(Wind additions Z4*(Renewable additions multiplier-1)*Renewable push zones Z4, Policy start year, FINAL TIME)
+	~	MW
+	~	Central Gujarat. Outside driver.
+	|
+
+Wind capacity Z5=
+	Initial wind Z5+Wind additions Z5*(Time-INITIAL TIME)+RAMP(Wind additions Z5*(Renewable additions multiplier-1)*Renewable push zones Z5, Policy start year, FINAL TIME)
+	~	MW
+	~	South Gujarat. Outside driver.
+	|
+
+Hydro capacity Z1=
+	Initial hydro Z1+Hydro additions Z1*(Time-INITIAL TIME)
+	~	MW
+	~	Kutch. Outside driver.
+	|
+
+Hydro capacity Z2=
+	Initial hydro Z2+Hydro additions Z2*(Time-INITIAL TIME)
+	~	MW
+	~	North Gujarat and Ahmedabad. Outside driver.
+	|
+
+Hydro capacity Z3=
+	Initial hydro Z3+Hydro additions Z3*(Time-INITIAL TIME)
+	~	MW
+	~	Saurashtra. Outside driver.
+	|
+
+Hydro capacity Z4=
+	Initial hydro Z4+Hydro additions Z4*(Time-INITIAL TIME)
+	~	MW
+	~	Central Gujarat. Outside driver.
+	|
+
+Hydro capacity Z5=
+	Initial hydro Z5+Hydro additions Z5*(Time-INITIAL TIME)
+	~	MW
+	~	South Gujarat. Outside driver.
+	|
+
+Reliable renewable supply Z1=
+	Solar capacity Z1*Firm factor solar+Wind capacity Z1*Firm factor wind+Hydro capacity Z1*Firm factor hydro
+	~	MW
+	~	Kutch. 
+	|
+
+Reliable renewable supply Z2=
+	Solar capacity Z2*Firm factor solar+Wind capacity Z2*Firm factor wind+Hydro capacity Z2*Firm factor hydro
+	~	MW
+	~	North Gujarat and Ahmedabad. 
+	|
+
+Reliable renewable supply Z3=
+	Solar capacity Z3*Firm factor solar+Wind capacity Z3*Firm factor wind+Hydro capacity Z3*Firm factor hydro
+	~	MW
+	~	Saurashtra. 
+	|
+
+Reliable renewable supply Z4=
+	Solar capacity Z4*Firm factor solar+Wind capacity Z4*Firm factor wind+Hydro capacity Z4*Firm factor hydro
+	~	MW
+	~	Central Gujarat. 
+	|
+
+Reliable renewable supply Z5=
+	Solar capacity Z5*Firm factor solar+Wind capacity Z5*Firm factor wind+Hydro capacity Z5*Firm factor hydro
+	~	MW
+	~	South Gujarat. 
+	|
+
+Competing electricity load Z1=
+	Initial competing load Z1*EXP(Competing load growth*(Time-INITIAL TIME))
+	~	MW
+	~	Kutch. Outside driver.
+	|
+
+Competing electricity load Z2=
+	Initial competing load Z2*EXP(Competing load growth*(Time-INITIAL TIME))
+	~	MW
+	~	North Gujarat and Ahmedabad. Outside driver.
+	|
+
+Competing electricity load Z3=
+	Initial competing load Z3*EXP(Competing load growth*(Time-INITIAL TIME))
+	~	MW
+	~	Saurashtra. Outside driver.
+	|
+
+Competing electricity load Z4=
+	Initial competing load Z4*EXP(Competing load growth*(Time-INITIAL TIME))
+	~	MW
+	~	Central Gujarat. Outside driver.
+	|
+
+Competing electricity load Z5=
+	Initial competing load Z5*EXP(Competing load growth*(Time-INITIAL TIME))
+	~	MW
+	~	South Gujarat. Outside driver.
+	|
+
+Electricity demand Z1=
+	Operating capacity Z1*Utilisation of built capacity Z1*Power per MW*(1+AI power uplift*AI share of load Z1)*(1+Dry cooling power uplift*Dry cooling share Z1)
+	~	MW
+	~	Kutch. 
+	|
+
+Electricity demand Z2=
+	Operating capacity Z2*Utilisation of built capacity Z2*Power per MW*(1+AI power uplift*AI share of load Z2)*(1+Dry cooling power uplift*Dry cooling share Z2)
+	~	MW
+	~	North Gujarat and Ahmedabad. 
+	|
+
+Electricity demand Z3=
+	Operating capacity Z3*Utilisation of built capacity Z3*Power per MW*(1+AI power uplift*AI share of load Z3)*(1+Dry cooling power uplift*Dry cooling share Z3)
+	~	MW
+	~	Saurashtra. 
+	|
+
+Electricity demand Z4=
+	Operating capacity Z4*Utilisation of built capacity Z4*Power per MW*(1+AI power uplift*AI share of load Z4)*(1+Dry cooling power uplift*Dry cooling share Z4)
+	~	MW
+	~	Central Gujarat. 
+	|
+
+Electricity demand Z5=
+	Operating capacity Z5*Utilisation of built capacity Z5*Power per MW*(1+AI power uplift*AI share of load Z5)*(1+Dry cooling power uplift*Dry cooling share Z5)
+	~	MW
+	~	South Gujarat. 
+	|
+
+Grid headroom Z1=
+	Grid capacity Z1+Reliable renewable supply Z1-Electricity demand Z1-Competing electricity load Z1
+	~	MW
+	~	Kutch. Margin, not a stock (decision 2).
+	|
+
+Grid headroom Z2=
+	Grid capacity Z2+Reliable renewable supply Z2-Electricity demand Z2-Competing electricity load Z2
+	~	MW
+	~	North Gujarat and Ahmedabad. Margin, not a stock (decision 2).
+	|
+
+Grid headroom Z3=
+	Grid capacity Z3+Reliable renewable supply Z3-Electricity demand Z3-Competing electricity load Z3
+	~	MW
+	~	Saurashtra. Margin, not a stock (decision 2).
+	|
+
+Grid headroom Z4=
+	Grid capacity Z4+Reliable renewable supply Z4-Electricity demand Z4-Competing electricity load Z4
+	~	MW
+	~	Central Gujarat. Margin, not a stock (decision 2).
+	|
+
+Grid headroom Z5=
+	Grid capacity Z5+Reliable renewable supply Z5-Electricity demand Z5-Competing electricity load Z5
+	~	MW
+	~	South Gujarat. Margin, not a stock (decision 2).
+	|
+
+Grid reliability Z1=
+	MIN(1, MAX(0, Headroom fraction Z1/Headroom for full reliability))
+	~	dmnl
+	~	Kutch. 
+	|
+
+Grid reliability Z2=
+	MIN(1, MAX(0, Headroom fraction Z2/Headroom for full reliability))
+	~	dmnl
+	~	North Gujarat and Ahmedabad. 
+	|
+
+Grid reliability Z3=
+	MIN(1, MAX(0, Headroom fraction Z3/Headroom for full reliability))
+	~	dmnl
+	~	Saurashtra. 
+	|
+
+Grid reliability Z4=
+	MIN(1, MAX(0, Headroom fraction Z4/Headroom for full reliability))
+	~	dmnl
+	~	Central Gujarat. 
+	|
+
+Grid reliability Z5=
+	MIN(1, MAX(0, Headroom fraction Z5/Headroom for full reliability))
+	~	dmnl
+	~	South Gujarat. 
+	|
+
+Grid investment Z1=
+	(MAX(0, Fiscal capacity)*Grid spending share+Dedicated grid budget)*XIDZ(Grid need Z1, ((Grid need Z1)+(Grid need Z2)+(Grid need Z3)+(Grid need Z4)+(Grid need Z5)), 0.2)
+	~	INRcr/Year
+	~	Kutch. Sent to the zones whose headroom is below target. Two sources: a share of Fiscal capacity (flows out of that stock) and, in Grid-first, a fixed dedicated grid budget funded through the utility outside Fiscal capacity.
+	|
+
+Grid investment Z2=
+	(MAX(0, Fiscal capacity)*Grid spending share+Dedicated grid budget)*XIDZ(Grid need Z2, ((Grid need Z1)+(Grid need Z2)+(Grid need Z3)+(Grid need Z4)+(Grid need Z5)), 0.2)
+	~	INRcr/Year
+	~	North Gujarat and Ahmedabad. Sent to the zones whose headroom is below target. Two sources: a share of Fiscal capacity (flows out of that stock) and, in Grid-first, a fixed dedicated grid budget funded through the utility outside Fiscal capacity.
+	|
+
+Grid investment Z3=
+	(MAX(0, Fiscal capacity)*Grid spending share+Dedicated grid budget)*XIDZ(Grid need Z3, ((Grid need Z1)+(Grid need Z2)+(Grid need Z3)+(Grid need Z4)+(Grid need Z5)), 0.2)
+	~	INRcr/Year
+	~	Saurashtra. Sent to the zones whose headroom is below target. Two sources: a share of Fiscal capacity (flows out of that stock) and, in Grid-first, a fixed dedicated grid budget funded through the utility outside Fiscal capacity.
+	|
+
+Grid investment Z4=
+	(MAX(0, Fiscal capacity)*Grid spending share+Dedicated grid budget)*XIDZ(Grid need Z4, ((Grid need Z1)+(Grid need Z2)+(Grid need Z3)+(Grid need Z4)+(Grid need Z5)), 0.2)
+	~	INRcr/Year
+	~	Central Gujarat. Sent to the zones whose headroom is below target. Two sources: a share of Fiscal capacity (flows out of that stock) and, in Grid-first, a fixed dedicated grid budget funded through the utility outside Fiscal capacity.
+	|
+
+Grid investment Z5=
+	(MAX(0, Fiscal capacity)*Grid spending share+Dedicated grid budget)*XIDZ(Grid need Z5, ((Grid need Z1)+(Grid need Z2)+(Grid need Z3)+(Grid need Z4)+(Grid need Z5)), 0.2)
+	~	INRcr/Year
+	~	South Gujarat. Sent to the zones whose headroom is below target. Two sources: a share of Fiscal capacity (flows out of that stock) and, in Grid-first, a fixed dedicated grid budget funded through the utility outside Fiscal capacity.
+	|
+
+Grid additions Z1=
+	DELAY3(Grid investment Z1/Grid cost per MW, Grid build time)
+	~	MW/Year
+	~	Kutch. New SFD flow.
+	|
+
+Grid additions Z2=
+	DELAY3(Grid investment Z2/Grid cost per MW, Grid build time)
+	~	MW/Year
+	~	North Gujarat and Ahmedabad. New SFD flow.
+	|
+
+Grid additions Z3=
+	DELAY3(Grid investment Z3/Grid cost per MW, Grid build time)
+	~	MW/Year
+	~	Saurashtra. New SFD flow.
+	|
+
+Grid additions Z4=
+	DELAY3(Grid investment Z4/Grid cost per MW, Grid build time)
+	~	MW/Year
+	~	Central Gujarat. New SFD flow.
+	|
+
+Grid additions Z5=
+	DELAY3(Grid investment Z5/Grid cost per MW, Grid build time)
+	~	MW/Year
+	~	South Gujarat. New SFD flow.
+	|
+
+Grid capacity Z1=
+	INTEG (
+	Grid additions Z1, Initial grid capacity Z1)
+	~	MW
+	~	Kutch. New stock.
+	|
+
+Grid capacity Z2=
+	INTEG (
+	Grid additions Z2, Initial grid capacity Z2)
+	~	MW
+	~	North Gujarat and Ahmedabad. New stock.
+	|
+
+Grid capacity Z3=
+	INTEG (
+	Grid additions Z3, Initial grid capacity Z3)
+	~	MW
+	~	Saurashtra. New stock.
+	|
+
+Grid capacity Z4=
+	INTEG (
+	Grid additions Z4, Initial grid capacity Z4)
+	~	MW
+	~	Central Gujarat. New stock.
+	|
+
+Grid capacity Z5=
+	INTEG (
+	Grid additions Z5, Initial grid capacity Z5)
+	~	MW
+	~	South Gujarat. New stock.
+	|
+
+Electricity cost Z1=
+	Base electricity cost*(1+Scarcity effect on cost*(1-Grid reliability Z1))*(1-Renewable effect on cost*XIDZ(Reliable renewable supply Z1, Grid capacity Z1+Reliable renewable supply Z1, 0))+Tariff pass through*SMOOTH(Grid investment Z1, Tariff recovery lag)
+	~	INR/kWh
+	~	Kutch. 
+	|
+
+Electricity cost Z2=
+	Base electricity cost*(1+Scarcity effect on cost*(1-Grid reliability Z2))*(1-Renewable effect on cost*XIDZ(Reliable renewable supply Z2, Grid capacity Z2+Reliable renewable supply Z2, 0))+Tariff pass through*SMOOTH(Grid investment Z2, Tariff recovery lag)
+	~	INR/kWh
+	~	North Gujarat and Ahmedabad. 
+	|
+
+Electricity cost Z3=
+	Base electricity cost*(1+Scarcity effect on cost*(1-Grid reliability Z3))*(1-Renewable effect on cost*XIDZ(Reliable renewable supply Z3, Grid capacity Z3+Reliable renewable supply Z3, 0))+Tariff pass through*SMOOTH(Grid investment Z3, Tariff recovery lag)
+	~	INR/kWh
+	~	Saurashtra. 
+	|
+
+Electricity cost Z4=
+	Base electricity cost*(1+Scarcity effect on cost*(1-Grid reliability Z4))*(1-Renewable effect on cost*XIDZ(Reliable renewable supply Z4, Grid capacity Z4+Reliable renewable supply Z4, 0))+Tariff pass through*SMOOTH(Grid investment Z4, Tariff recovery lag)
+	~	INR/kWh
+	~	Central Gujarat. 
+	|
+
+Electricity cost Z5=
+	Base electricity cost*(1+Scarcity effect on cost*(1-Grid reliability Z5))*(1-Renewable effect on cost*XIDZ(Reliable renewable supply Z5, Grid capacity Z5+Reliable renewable supply Z5, 0))+Tariff pass through*SMOOTH(Grid investment Z5, Tariff recovery lag)
+	~	INR/kWh
+	~	South Gujarat. 
+	|
+
+Dry cooling share Z1=
+	SMOOTHI(Dry cooling target Z1, Cooling adjustment time, Base dry cooling share)
+	~	dmnl
+	~	Kutch. Cooling choices change gradually.
+	|
+
+Dry cooling share Z2=
+	SMOOTHI(Dry cooling target Z2, Cooling adjustment time, Base dry cooling share)
+	~	dmnl
+	~	North Gujarat and Ahmedabad. Cooling choices change gradually.
+	|
+
+Dry cooling share Z3=
+	SMOOTHI(Dry cooling target Z3, Cooling adjustment time, Base dry cooling share)
+	~	dmnl
+	~	Saurashtra. Cooling choices change gradually.
+	|
+
+Dry cooling share Z4=
+	SMOOTHI(Dry cooling target Z4, Cooling adjustment time, Base dry cooling share)
+	~	dmnl
+	~	Central Gujarat. Cooling choices change gradually.
+	|
+
+Dry cooling share Z5=
+	SMOOTHI(Dry cooling target Z5, Cooling adjustment time, Base dry cooling share)
+	~	dmnl
+	~	South Gujarat. Cooling choices change gradually.
+	|
+
+Water demand Z1=
+	Operating capacity Z1*Utilisation of built capacity Z1*Water per MW*(1-Dry cooling water saving*Dry cooling share Z1)
+	~	ML/day
+	~	Kutch. 
+	|
+
+Water demand Z2=
+	Operating capacity Z2*Utilisation of built capacity Z2*Water per MW*(1-Dry cooling water saving*Dry cooling share Z2)
+	~	ML/day
+	~	North Gujarat and Ahmedabad. 
+	|
+
+Water demand Z3=
+	Operating capacity Z3*Utilisation of built capacity Z3*Water per MW*(1-Dry cooling water saving*Dry cooling share Z3)
+	~	ML/day
+	~	Saurashtra. 
+	|
+
+Water demand Z4=
+	Operating capacity Z4*Utilisation of built capacity Z4*Water per MW*(1-Dry cooling water saving*Dry cooling share Z4)
+	~	ML/day
+	~	Central Gujarat. 
+	|
+
+Water demand Z5=
+	Operating capacity Z5*Utilisation of built capacity Z5*Water per MW*(1-Dry cooling water saving*Dry cooling share Z5)
+	~	ML/day
+	~	South Gujarat. 
+	|
+
+Water margin Z1=
+	Water supply Z1-Water demand Z1
+	~	ML/day
+	~	Kutch. Margin (decision 3).
+	|
+
+Water margin Z2=
+	Water supply Z2-Water demand Z2
+	~	ML/day
+	~	North Gujarat and Ahmedabad. Margin (decision 3).
+	|
+
+Water margin Z3=
+	Water supply Z3-Water demand Z3
+	~	ML/day
+	~	Saurashtra. Margin (decision 3).
+	|
+
+Water margin Z4=
+	Water supply Z4-Water demand Z4
+	~	ML/day
+	~	Central Gujarat. Margin (decision 3).
+	|
+
+Water margin Z5=
+	Water supply Z5-Water demand Z5
+	~	ML/day
+	~	South Gujarat. Margin (decision 3).
+	|
+
+Infrastructure margin Z1=
+	MIN(MIN(1, MAX(0, Headroom fraction Z1/Reference headroom fraction)), MIN(MIN(1, MAX(0, Water margin Z1/Reference water margin Z1)), MIN(1, MAX(0, Land available Z1/Reference land Z1))))
+	~	dmnl
+	~	Kutch. Minimum of the three scaled margins (decision 6).
+	|
+
+Infrastructure margin Z2=
+	MIN(MIN(1, MAX(0, Headroom fraction Z2/Reference headroom fraction)), MIN(MIN(1, MAX(0, Water margin Z2/Reference water margin Z2)), MIN(1, MAX(0, Land available Z2/Reference land Z2))))
+	~	dmnl
+	~	North Gujarat and Ahmedabad. Minimum of the three scaled margins (decision 6).
+	|
+
+Infrastructure margin Z3=
+	MIN(MIN(1, MAX(0, Headroom fraction Z3/Reference headroom fraction)), MIN(MIN(1, MAX(0, Water margin Z3/Reference water margin Z3)), MIN(1, MAX(0, Land available Z3/Reference land Z3))))
+	~	dmnl
+	~	Saurashtra. Minimum of the three scaled margins (decision 6).
+	|
+
+Infrastructure margin Z4=
+	MIN(MIN(1, MAX(0, Headroom fraction Z4/Reference headroom fraction)), MIN(MIN(1, MAX(0, Water margin Z4/Reference water margin Z4)), MIN(1, MAX(0, Land available Z4/Reference land Z4))))
+	~	dmnl
+	~	Central Gujarat. Minimum of the three scaled margins (decision 6).
+	|
+
+Infrastructure margin Z5=
+	MIN(MIN(1, MAX(0, Headroom fraction Z5/Reference headroom fraction)), MIN(MIN(1, MAX(0, Water margin Z5/Reference water margin Z5)), MIN(1, MAX(0, Land available Z5/Reference land Z5))))
+	~	dmnl
+	~	South Gujarat. Minimum of the three scaled margins (decision 6).
+	|
+
+Land available Z1=
+	INTEG (
+	Land release Z1-Land use Z1, Initial land Z1)
+	~	ha
+	~	Kutch. Stock.
+	|
+
+Land available Z2=
+	INTEG (
+	Land release Z2-Land use Z2, Initial land Z2)
+	~	ha
+	~	North Gujarat and Ahmedabad. Stock.
+	|
+
+Land available Z3=
+	INTEG (
+	Land release Z3-Land use Z3, Initial land Z3)
+	~	ha
+	~	Saurashtra. Stock.
+	|
+
+Land available Z4=
+	INTEG (
+	Land release Z4-Land use Z4, Initial land Z4)
+	~	ha
+	~	Central Gujarat. Stock.
+	|
+
+Land available Z5=
+	INTEG (
+	Land release Z5-Land use Z5, Initial land Z5)
+	~	ha
+	~	South Gujarat. Stock.
+	|
+
+Land price Z1=
+	Base land price Z1*(Initial land Z1/MAX(Land available Z1, 1))^Land scarcity effect
+	~	INRcr/ha
+	~	Kutch. 
+	|
+
+Land price Z2=
+	Base land price Z2*(Initial land Z2/MAX(Land available Z2, 1))^Land scarcity effect
+	~	INRcr/ha
+	~	North Gujarat and Ahmedabad. 
+	|
+
+Land price Z3=
+	Base land price Z3*(Initial land Z3/MAX(Land available Z3, 1))^Land scarcity effect
+	~	INRcr/ha
+	~	Saurashtra. 
+	|
+
+Land price Z4=
+	Base land price Z4*(Initial land Z4/MAX(Land available Z4, 1))^Land scarcity effect
+	~	INRcr/ha
+	~	Central Gujarat. 
+	|
+
+Land price Z5=
+	Base land price Z5*(Initial land Z5/MAX(Land available Z5, 1))^Land scarcity effect
+	~	INRcr/ha
+	~	South Gujarat. 
+	|
+
+Land release Z1=
+	SMOOTHI(Base land release Z1*(Land price Z1/Base land price Z1)^Price effect on release, Land release lag, Base land release Z1)
+	~	ha/Year
+	~	Kutch. New SFD flow.
+	|
+
+Land release Z2=
+	SMOOTHI(Base land release Z2*(Land price Z2/Base land price Z2)^Price effect on release, Land release lag, Base land release Z2)
+	~	ha/Year
+	~	North Gujarat and Ahmedabad. New SFD flow.
+	|
+
+Land release Z3=
+	SMOOTHI(Base land release Z3*(Land price Z3/Base land price Z3)^Price effect on release, Land release lag, Base land release Z3)
+	~	ha/Year
+	~	Saurashtra. New SFD flow.
+	|
+
+Land release Z4=
+	SMOOTHI(Base land release Z4*(Land price Z4/Base land price Z4)^Price effect on release, Land release lag, Base land release Z4)
+	~	ha/Year
+	~	Central Gujarat. New SFD flow.
+	|
+
+Land release Z5=
+	SMOOTHI(Base land release Z5*(Land price Z5/Base land price Z5)^Price effect on release, Land release lag, Base land release Z5)
+	~	ha/Year
+	~	South Gujarat. New SFD flow.
+	|
+
+Land use Z1=
+	Construction starts Z1*Land per MW
+	~	ha/Year
+	~	Kutch. New SFD flow.
+	|
+
+Land use Z2=
+	Construction starts Z2*Land per MW
+	~	ha/Year
+	~	North Gujarat and Ahmedabad. New SFD flow.
+	|
+
+Land use Z3=
+	Construction starts Z3*Land per MW
+	~	ha/Year
+	~	Saurashtra. New SFD flow.
+	|
+
+Land use Z4=
+	Construction starts Z4*Land per MW
+	~	ha/Year
+	~	Central Gujarat. New SFD flow.
+	|
+
+Land use Z5=
+	Construction starts Z5*Land per MW
+	~	ha/Year
+	~	South Gujarat. New SFD flow.
+	|
+
+Capex Z1=
+	Base capex per MW*((1-Hardware share of capex)+Hardware share of capex*IT hardware cost)*(1+AI capex uplift*AI share of load Z1)*(1+Tight grid capex uplift*(1-MIN(1, MAX(0, Headroom fraction Z1/Reference headroom fraction))))*(1+Dry cooling capex uplift*Dry cooling share Z1)+Land per MW*Land price Z1
+	~	INRcr/MW
+	~	Kutch. 
+	|
+
+Capex Z2=
+	Base capex per MW*((1-Hardware share of capex)+Hardware share of capex*IT hardware cost)*(1+AI capex uplift*AI share of load Z2)*(1+Tight grid capex uplift*(1-MIN(1, MAX(0, Headroom fraction Z2/Reference headroom fraction))))*(1+Dry cooling capex uplift*Dry cooling share Z2)+Land per MW*Land price Z2
+	~	INRcr/MW
+	~	North Gujarat and Ahmedabad. 
+	|
+
+Capex Z3=
+	Base capex per MW*((1-Hardware share of capex)+Hardware share of capex*IT hardware cost)*(1+AI capex uplift*AI share of load Z3)*(1+Tight grid capex uplift*(1-MIN(1, MAX(0, Headroom fraction Z3/Reference headroom fraction))))*(1+Dry cooling capex uplift*Dry cooling share Z3)+Land per MW*Land price Z3
+	~	INRcr/MW
+	~	Saurashtra. 
+	|
+
+Capex Z4=
+	Base capex per MW*((1-Hardware share of capex)+Hardware share of capex*IT hardware cost)*(1+AI capex uplift*AI share of load Z4)*(1+Tight grid capex uplift*(1-MIN(1, MAX(0, Headroom fraction Z4/Reference headroom fraction))))*(1+Dry cooling capex uplift*Dry cooling share Z4)+Land per MW*Land price Z4
+	~	INRcr/MW
+	~	Central Gujarat. 
+	|
+
+Capex Z5=
+	Base capex per MW*((1-Hardware share of capex)+Hardware share of capex*IT hardware cost)*(1+AI capex uplift*AI share of load Z5)*(1+Tight grid capex uplift*(1-MIN(1, MAX(0, Headroom fraction Z5/Reference headroom fraction))))*(1+Dry cooling capex uplift*Dry cooling share Z5)+Land per MW*Land price Z5
+	~	INRcr/MW
+	~	South Gujarat. 
+	|
+
+Policy incentives=
+	(Base policy incentives+Incentive increase)*MIN(1, MAX(0, XIDZ(Max incentive commitments per year*Fiscal capacity, (Base policy incentives+Incentive increase)*((Capex Z1*Construction starts Z1)+(Capex Z2*Construction starts Z2)+(Capex Z3*Construction starts Z3)+(Capex Z4*Construction starts Z4)+(Capex Z5*Construction starts Z5)), 1)))
+	~	dmnl
+	~	Fraction of capex; cut back when the budget cannot cover it (loop B10).
+	|
+
+Zone attractiveness Z1=
+	Weight infrastructure margin*Infrastructure margin Z1+Weight grid reliability*Grid reliability Z1+Weight electricity cost*MIN(1, 0.5*Base electricity cost/Electricity cost Z1)+Weight capex*MIN(1, 0.5*Base capex per MW/Capex Z1)+Weight ecosystem*Ecosystem maturity Z1+Weight incentives*MIN(1, Policy incentives/Incentive level for full effect)
+	~	dmnl
+	~	Kutch. Weighted sum, 0 to 1 (decision 7). Cost and capex score 0.5 at the base value.
+	|
+
+Zone attractiveness Z2=
+	Weight infrastructure margin*Infrastructure margin Z2+Weight grid reliability*Grid reliability Z2+Weight electricity cost*MIN(1, 0.5*Base electricity cost/Electricity cost Z2)+Weight capex*MIN(1, 0.5*Base capex per MW/Capex Z2)+Weight ecosystem*Ecosystem maturity Z2+Weight incentives*MIN(1, Policy incentives/Incentive level for full effect)
+	~	dmnl
+	~	North Gujarat and Ahmedabad. Weighted sum, 0 to 1 (decision 7). Cost and capex score 0.5 at the base value.
+	|
+
+Zone attractiveness Z3=
+	Weight infrastructure margin*Infrastructure margin Z3+Weight grid reliability*Grid reliability Z3+Weight electricity cost*MIN(1, 0.5*Base electricity cost/Electricity cost Z3)+Weight capex*MIN(1, 0.5*Base capex per MW/Capex Z3)+Weight ecosystem*Ecosystem maturity Z3+Weight incentives*MIN(1, Policy incentives/Incentive level for full effect)
+	~	dmnl
+	~	Saurashtra. Weighted sum, 0 to 1 (decision 7). Cost and capex score 0.5 at the base value.
+	|
+
+Zone attractiveness Z4=
+	Weight infrastructure margin*Infrastructure margin Z4+Weight grid reliability*Grid reliability Z4+Weight electricity cost*MIN(1, 0.5*Base electricity cost/Electricity cost Z4)+Weight capex*MIN(1, 0.5*Base capex per MW/Capex Z4)+Weight ecosystem*Ecosystem maturity Z4+Weight incentives*MIN(1, Policy incentives/Incentive level for full effect)
+	~	dmnl
+	~	Central Gujarat. Weighted sum, 0 to 1 (decision 7). Cost and capex score 0.5 at the base value.
+	|
+
+Zone attractiveness Z5=
+	Weight infrastructure margin*Infrastructure margin Z5+Weight grid reliability*Grid reliability Z5+Weight electricity cost*MIN(1, 0.5*Base electricity cost/Electricity cost Z5)+Weight capex*MIN(1, 0.5*Base capex per MW/Capex Z5)+Weight ecosystem*Ecosystem maturity Z5+Weight incentives*MIN(1, Policy incentives/Incentive level for full effect)
+	~	dmnl
+	~	South Gujarat. Weighted sum, 0 to 1 (decision 7). Cost and capex score 0.5 at the base value.
+	|
+
+Economic benefits Z1=
+	Operating capacity Z1*Utilisation of built capacity Z1*Economic value per MW
+	~	INRcr/Year
+	~	Kutch. 
+	|
+
+Economic benefits Z2=
+	Operating capacity Z2*Utilisation of built capacity Z2*Economic value per MW
+	~	INRcr/Year
+	~	North Gujarat and Ahmedabad. 
+	|
+
+Economic benefits Z3=
+	Operating capacity Z3*Utilisation of built capacity Z3*Economic value per MW
+	~	INRcr/Year
+	~	Saurashtra. 
+	|
+
+Economic benefits Z4=
+	Operating capacity Z4*Utilisation of built capacity Z4*Economic value per MW
+	~	INRcr/Year
+	~	Central Gujarat. 
+	|
+
+Economic benefits Z5=
+	Operating capacity Z5*Utilisation of built capacity Z5*Economic value per MW
+	~	INRcr/Year
+	~	South Gujarat. 
+	|
+
+Tax revenue=
+	SMOOTH(Tax share*((Economic benefits Z1)+(Economic benefits Z2)+(Economic benefits Z3)+(Economic benefits Z4)+(Economic benefits Z5)), Fiscal lag)
+	~	INRcr/Year
+	~	New SFD flow into Fiscal capacity.
+	|
+
+Incentive spending=
+	MIN(SMOOTH(Policy incentives*((Capex Z1*Construction starts Z1)+(Capex Z2*Construction starts Z2)+(Capex Z3*Construction starts Z3)+(Capex Z4*Construction starts Z4)+(Capex Z5*Construction starts Z5)), Incentive disbursement time), MAX(0, Fiscal capacity)/Fiscal lag)
+	~	INRcr/Year
+	~	New SFD flow out of Fiscal capacity. Subsidy committed at construction start is paid out over time, as the 2026-29 policy disburses over 20 years; payouts cannot exceed the fiscal capacity available within a year.
+	|
+
+Fiscal capacity=
+	INTEG (
+	Tax revenue-Incentive spending-(((Grid investment Z1)+(Grid investment Z2)+(Grid investment Z3)+(Grid investment Z4)+(Grid investment Z5))-Dedicated grid budget), Initial fiscal capacity)
+	~	INRcr
+	~	Stock (decision 4).
+	|
+
+Carbon emissions Z1=
+	Electricity demand Z1*Hours per year*Grid emission factor*(1-XIDZ(Reliable renewable supply Z1, Grid capacity Z1+Reliable renewable supply Z1, 0))
+	~	tCO2/Year
+	~	Kutch. 
+	|
+
+Carbon emissions Z2=
+	Electricity demand Z2*Hours per year*Grid emission factor*(1-XIDZ(Reliable renewable supply Z2, Grid capacity Z2+Reliable renewable supply Z2, 0))
+	~	tCO2/Year
+	~	North Gujarat and Ahmedabad. 
+	|
+
+Carbon emissions Z3=
+	Electricity demand Z3*Hours per year*Grid emission factor*(1-XIDZ(Reliable renewable supply Z3, Grid capacity Z3+Reliable renewable supply Z3, 0))
+	~	tCO2/Year
+	~	Saurashtra. 
+	|
+
+Carbon emissions Z4=
+	Electricity demand Z4*Hours per year*Grid emission factor*(1-XIDZ(Reliable renewable supply Z4, Grid capacity Z4+Reliable renewable supply Z4, 0))
+	~	tCO2/Year
+	~	Central Gujarat. 
+	|
+
+Carbon emissions Z5=
+	Electricity demand Z5*Hours per year*Grid emission factor*(1-XIDZ(Reliable renewable supply Z5, Grid capacity Z5+Reliable renewable supply Z5, 0))
+	~	tCO2/Year
+	~	South Gujarat. 
+	|
+
+Total emissions rate=
+	((Carbon emissions Z1)+(Carbon emissions Z2)+(Carbon emissions Z3)+(Carbon emissions Z4)+(Carbon emissions Z5))
+	~	tCO2/Year
+	~	New flow.
+	|
+
+Cumulative carbon emissions=
+	INTEG (
+	Total emissions rate, 0)
+	~	tCO2
+	~	New stock.
+	|
+
+Total benefit rate=
+	((Economic benefits Z1)+(Economic benefits Z2)+(Economic benefits Z3)+(Economic benefits Z4)+(Economic benefits Z5))
+	~	INRcr/Year
+	~	New flow.
+	|
+
+Cumulative economic benefit=
+	INTEG (
+	Total benefit rate, 0)
+	~	INRcr
+	~	New stock.
+	|
+
+Total public spending rate=
+	Incentive spending+((Grid investment Z1)+(Grid investment Z2)+(Grid investment Z3)+(Grid investment Z4)+(Grid investment Z5))
+	~	INRcr/Year
+	~	New flow.
+	|
+
+Cumulative public spending=
+	INTEG (
+	Total public spending rate, 0)
+	~	INRcr
+	~	New stock.
+	|
+
+Public spending per MW=
+	XIDZ(Cumulative public spending, Gujarat operating capacity, 0)
+	~	INRcr/MW
+	~	KPI (new).
+	|
+
+Emissions per unit benefit=
+	XIDZ(Cumulative carbon emissions, Cumulative economic benefit, 0)
+	~	tCO2/INRcr
+	~	KPI (new).
+	|
+
+Initial attractiveness ratio=
+	INITIAL(Gujarat attractiveness/Rest of India attractiveness)
+	~	dmnl
+	~	HELPER. Gujarat attractiveness relative to the rest of India in 2026. Vensim needs INITIAL as an equation of its own.
+	|
+
+Relative zone pull Z1=
+	Zone attractiveness Z1^Zone share sharpness
+	~	dmnl
+	~	Kutch. HELPER. Zone share = attractiveness^k / sum over zones (specification form).
+	|
+
+Relative zone pull Z2=
+	Zone attractiveness Z2^Zone share sharpness
+	~	dmnl
+	~	North Gujarat and Ahmedabad. HELPER. Zone share = attractiveness^k / sum over zones (specification form).
+	|
+
+Relative zone pull Z3=
+	Zone attractiveness Z3^Zone share sharpness
+	~	dmnl
+	~	Saurashtra. HELPER. Zone share = attractiveness^k / sum over zones (specification form).
+	|
+
+Relative zone pull Z4=
+	Zone attractiveness Z4^Zone share sharpness
+	~	dmnl
+	~	Central Gujarat. HELPER. Zone share = attractiveness^k / sum over zones (specification form).
+	|
+
+Relative zone pull Z5=
+	Zone attractiveness Z5^Zone share sharpness
+	~	dmnl
+	~	South Gujarat. HELPER. Zone share = attractiveness^k / sum over zones (specification form).
+	|
+
+Headroom fraction Z1=
+	XIDZ(Grid headroom Z1, Grid capacity Z1+Reliable renewable supply Z1, 0)
+	~	dmnl
+	~	Kutch. HELPER. Headroom as a fraction of supply.
+	|
+
+Headroom fraction Z2=
+	XIDZ(Grid headroom Z2, Grid capacity Z2+Reliable renewable supply Z2, 0)
+	~	dmnl
+	~	North Gujarat and Ahmedabad. HELPER. Headroom as a fraction of supply.
+	|
+
+Headroom fraction Z3=
+	XIDZ(Grid headroom Z3, Grid capacity Z3+Reliable renewable supply Z3, 0)
+	~	dmnl
+	~	Saurashtra. HELPER. Headroom as a fraction of supply.
+	|
+
+Headroom fraction Z4=
+	XIDZ(Grid headroom Z4, Grid capacity Z4+Reliable renewable supply Z4, 0)
+	~	dmnl
+	~	Central Gujarat. HELPER. Headroom as a fraction of supply.
+	|
+
+Headroom fraction Z5=
+	XIDZ(Grid headroom Z5, Grid capacity Z5+Reliable renewable supply Z5, 0)
+	~	dmnl
+	~	South Gujarat. HELPER. Headroom as a fraction of supply.
+	|
+
+Grid need Z1=
+	MAX(0, Target headroom fraction-Headroom fraction Z1)
+	~	dmnl
+	~	Kutch. HELPER. Shortfall below the target headroom.
+	|
+
+Grid need Z2=
+	MAX(0, Target headroom fraction-Headroom fraction Z2)
+	~	dmnl
+	~	North Gujarat and Ahmedabad. HELPER. Shortfall below the target headroom.
+	|
+
+Grid need Z3=
+	MAX(0, Target headroom fraction-Headroom fraction Z3)
+	~	dmnl
+	~	Saurashtra. HELPER. Shortfall below the target headroom.
+	|
+
+Grid need Z4=
+	MAX(0, Target headroom fraction-Headroom fraction Z4)
+	~	dmnl
+	~	Central Gujarat. HELPER. Shortfall below the target headroom.
+	|
+
+Grid need Z5=
+	MAX(0, Target headroom fraction-Headroom fraction Z5)
+	~	dmnl
+	~	South Gujarat. HELPER. Shortfall below the target headroom.
+	|
+
+Dry cooling target Z1=
+	MAX(0, MIN(0.95, Base dry cooling share+Water scarcity response*(1-MIN(1, MAX(0, Water margin Z1/Reference water margin Z1)))-Cost response*(Electricity cost Z1/Base electricity cost-1)-AI response*AI share of load Z1))
+	~	dmnl
+	~	Kutch. HELPER. Signs as in the CLD: water scarcity raises dry cooling; power cost and AI share lower it.
+	|
+
+Dry cooling target Z2=
+	MAX(0, MIN(0.95, Base dry cooling share+Water scarcity response*(1-MIN(1, MAX(0, Water margin Z2/Reference water margin Z2)))-Cost response*(Electricity cost Z2/Base electricity cost-1)-AI response*AI share of load Z2))
+	~	dmnl
+	~	North Gujarat and Ahmedabad. HELPER. Signs as in the CLD: water scarcity raises dry cooling; power cost and AI share lower it.
+	|
+
+Dry cooling target Z3=
+	MAX(0, MIN(0.95, Base dry cooling share+Water scarcity response*(1-MIN(1, MAX(0, Water margin Z3/Reference water margin Z3)))-Cost response*(Electricity cost Z3/Base electricity cost-1)-AI response*AI share of load Z3))
+	~	dmnl
+	~	Saurashtra. HELPER. Signs as in the CLD: water scarcity raises dry cooling; power cost and AI share lower it.
+	|
+
+Dry cooling target Z4=
+	MAX(0, MIN(0.95, Base dry cooling share+Water scarcity response*(1-MIN(1, MAX(0, Water margin Z4/Reference water margin Z4)))-Cost response*(Electricity cost Z4/Base electricity cost-1)-AI response*AI share of load Z4))
+	~	dmnl
+	~	Central Gujarat. HELPER. Signs as in the CLD: water scarcity raises dry cooling; power cost and AI share lower it.
+	|
+
+Dry cooling target Z5=
+	MAX(0, MIN(0.95, Base dry cooling share+Water scarcity response*(1-MIN(1, MAX(0, Water margin Z5/Reference water margin Z5)))-Cost response*(Electricity cost Z5/Base electricity cost-1)-AI response*AI share of load Z5))
+	~	dmnl
+	~	South Gujarat. HELPER. Signs as in the CLD: water scarcity raises dry cooling; power cost and AI share lower it.
+	|
+
+Scenario number=
+	0
+	~	dmnl
+	~	0 Baseline, 1 Grid-first, 2 Incentive-led, 3 Renewable-led growth, 4 AI demand surge. Change this one number to run a scenario.
+	|
+
+Dedicated grid budget=
+	IF THEN ELSE(Scenario number=1, STEP(S1 dedicated grid budget, Policy start year), 0)
+	~	INRcr/Year
+	~	S1 lever: a fixed grid budget from 2027, funded by the state utility (recovered through tariffs), not from Fiscal capacity. Counted in public spending.
+	|
+
+Incentive increase=
+	IF THEN ELSE(Scenario number=2, STEP(S2 incentive increase, Policy start year), 0)
+	~	dmnl
+	~	S2 lever.
+	|
+
+Renewable additions multiplier=
+	IF THEN ELSE(Scenario number=3, S3 renewable additions factor, 1)
+	~	dmnl
+	~	S3 lever.
+	|
+
+AI surge active=
+	IF THEN ELSE(Scenario number=4, 1, 0)
+	~	dmnl
+	~	S4 switch: 1 in the AI demand surge scenario, 0 otherwise. It switches on the extra national demand growth.
+	|
+
+Initial operating capacity Z1=
+	0
+	~	MW
+	~	Kutch. I1. Data (estimate). Z2 about 5 MW: Yotta G1 in GIFT City is 2 MW (DCD, Jan 2024) plus small edge sites (CtrlS GIFT City, STT Ahmedabad) whose sizes are not published. Gujarat had no large commercial data centre in early 2025 (Gujarat Samachar citing CRISIL, Mar 2025). Other zones 0.
+	|
+
+Initial operating capacity Z2=
+	5
+	~	MW
+	~	North Gujarat and Ahmedabad. I1. Data (estimate). Z2 about 5 MW: Yotta G1 in GIFT City is 2 MW (DCD, Jan 2024) plus small edge sites (CtrlS GIFT City, STT Ahmedabad) whose sizes are not published. Gujarat had no large commercial data centre in early 2025 (Gujarat Samachar citing CRISIL, Mar 2025). Other zones 0.
+	|
+
+Initial operating capacity Z3=
+	0
+	~	MW
+	~	Saurashtra. I1. Data (estimate). Z2 about 5 MW: Yotta G1 in GIFT City is 2 MW (DCD, Jan 2024) plus small edge sites (CtrlS GIFT City, STT Ahmedabad) whose sizes are not published. Gujarat had no large commercial data centre in early 2025 (Gujarat Samachar citing CRISIL, Mar 2025). Other zones 0.
+	|
+
+Initial operating capacity Z4=
+	0
+	~	MW
+	~	Central Gujarat. I1. Data (estimate). Z2 about 5 MW: Yotta G1 in GIFT City is 2 MW (DCD, Jan 2024) plus small edge sites (CtrlS GIFT City, STT Ahmedabad) whose sizes are not published. Gujarat had no large commercial data centre in early 2025 (Gujarat Samachar citing CRISIL, Mar 2025). Other zones 0.
+	|
+
+Initial operating capacity Z5=
+	0
+	~	MW
+	~	South Gujarat. I1. Data (estimate). Z2 about 5 MW: Yotta G1 in GIFT City is 2 MW (DCD, Jan 2024) plus small edge sites (CtrlS GIFT City, STT Ahmedabad) whose sizes are not published. Gujarat had no large commercial data centre in early 2025 (Gujarat Samachar citing CRISIL, Mar 2025). Other zones 0.
+	|
+
+Initial under construction capacity Z1=
+	0
+	~	MW
+	~	Kutch. I2. Data. Z3: Reliance to commission the first 120 MW of AI compute at Jamnagar by end-2026 (Reliance AGM 2026).
+	|
+
+Initial under construction capacity Z2=
+	0
+	~	MW
+	~	North Gujarat and Ahmedabad. I2. Data. Z3: Reliance to commission the first 120 MW of AI compute at Jamnagar by end-2026 (Reliance AGM 2026).
+	|
+
+Initial under construction capacity Z3=
+	120
+	~	MW
+	~	Saurashtra. I2. Data. Z3: Reliance to commission the first 120 MW of AI compute at Jamnagar by end-2026 (Reliance AGM 2026).
+	|
+
+Initial under construction capacity Z4=
+	0
+	~	MW
+	~	Central Gujarat. I2. Data. Z3: Reliance to commission the first 120 MW of AI compute at Jamnagar by end-2026 (Reliance AGM 2026).
+	|
+
+Initial under construction capacity Z5=
+	0
+	~	MW
+	~	South Gujarat. I2. Data. Z3: Reliance to commission the first 120 MW of AI compute at Jamnagar by end-2026 (Reliance AGM 2026).
+	|
+
+Initial announced pipeline Z1=
+	0
+	~	MW
+	~	Kutch. I3. Data + assumption. Z3: Reliance Jamnagar, reported as gigawatt-scale (3 GW in Bloomberg reports); first 1,000 MW counted, plus Meta 168 MW (June 2026). Z2: L&T Vyoma 250 MW at Dholera (MoU Feb 2026). Test the full 3 GW as a high case.
+	|
+
+Initial announced pipeline Z2=
+	250
+	~	MW
+	~	North Gujarat and Ahmedabad. I3. Data + assumption. Z3: Reliance Jamnagar, reported as gigawatt-scale (3 GW in Bloomberg reports); first 1,000 MW counted, plus Meta 168 MW (June 2026). Z2: L&T Vyoma 250 MW at Dholera (MoU Feb 2026). Test the full 3 GW as a high case.
+	|
+
+Initial announced pipeline Z3=
+	1168
+	~	MW
+	~	Saurashtra. I3. Data + assumption. Z3: Reliance Jamnagar, reported as gigawatt-scale (3 GW in Bloomberg reports); first 1,000 MW counted, plus Meta 168 MW (June 2026). Z2: L&T Vyoma 250 MW at Dholera (MoU Feb 2026). Test the full 3 GW as a high case.
+	|
+
+Initial announced pipeline Z4=
+	0
+	~	MW
+	~	Central Gujarat. I3. Data + assumption. Z3: Reliance Jamnagar, reported as gigawatt-scale (3 GW in Bloomberg reports); first 1,000 MW counted, plus Meta 168 MW (June 2026). Z2: L&T Vyoma 250 MW at Dholera (MoU Feb 2026). Test the full 3 GW as a high case.
+	|
+
+Initial announced pipeline Z5=
+	0
+	~	MW
+	~	South Gujarat. I3. Data + assumption. Z3: Reliance Jamnagar, reported as gigawatt-scale (3 GW in Bloomberg reports); first 1,000 MW counted, plus Meta 168 MW (June 2026). Z2: L&T Vyoma 250 MW at Dholera (MoU Feb 2026). Test the full 3 GW as a high case.
+	|
+
+Initial grid capacity Z1=
+	0
+	~	MW
+	~	Kutch. I4. Derived (assumption). Set so 2026 headroom is about 10% of supply, reflecting tight supply (record 29,822 MW peak in Oct 2026 with emergency purchases). Kutch 0: its firm renewable supply already exceeds its load.
+	|
+
+Initial grid capacity Z2=
+	9203
+	~	MW
+	~	North Gujarat and Ahmedabad. I4. Derived (assumption). Set so 2026 headroom is about 10% of supply, reflecting tight supply (record 29,822 MW peak in Oct 2026 with emergency purchases). Kutch 0: its firm renewable supply already exceeds its load.
+	|
+
+Initial grid capacity Z3=
+	3329
+	~	MW
+	~	Saurashtra. I4. Derived (assumption). Set so 2026 headroom is about 10% of supply, reflecting tight supply (record 29,822 MW peak in Oct 2026 with emergency purchases). Kutch 0: its firm renewable supply already exceeds its load.
+	|
+
+Initial grid capacity Z4=
+	1998
+	~	MW
+	~	Central Gujarat. I4. Derived (assumption). Set so 2026 headroom is about 10% of supply, reflecting tight supply (record 29,822 MW peak in Oct 2026 with emergency purchases). Kutch 0: its firm renewable supply already exceeds its load.
+	|
+
+Initial grid capacity Z5=
+	8158
+	~	MW
+	~	South Gujarat. I4. Derived (assumption). Set so 2026 headroom is about 10% of supply, reflecting tight supply (record 29,822 MW peak in Oct 2026 with emergency purchases). Kutch 0: its firm renewable supply already exceeds its load.
+	|
+
+Initial land Z1=
+	2000
+	~	ha
+	~	Kutch. I5. Assumption. Land suitable for data centres. Z2 sized for the 7-8 GW Dholera cluster the minister described (at 0.4 ha/MW); others by judgement.
+	|
+
+Initial land Z2=
+	3000
+	~	ha
+	~	North Gujarat and Ahmedabad. I5. Assumption. Land suitable for data centres. Z2 sized for the 7-8 GW Dholera cluster the minister described (at 0.4 ha/MW); others by judgement.
+	|
+
+Initial land Z3=
+	1500
+	~	ha
+	~	Saurashtra. I5. Assumption. Land suitable for data centres. Z2 sized for the 7-8 GW Dholera cluster the minister described (at 0.4 ha/MW); others by judgement.
+	|
+
+Initial land Z4=
+	500
+	~	ha
+	~	Central Gujarat. I5. Assumption. Land suitable for data centres. Z2 sized for the 7-8 GW Dholera cluster the minister described (at 0.4 ha/MW); others by judgement.
+	|
+
+Initial land Z5=
+	500
+	~	ha
+	~	South Gujarat. I5. Assumption. Land suitable for data centres. Z2 sized for the 7-8 GW Dholera cluster the minister described (at 0.4 ha/MW); others by judgement.
+	|
+
+Initial fiscal capacity=
+	6654
+	~	INRcr
+	~	I6. Data (proxy). Gujarat Budget 2026-27: Science and Technology Dept Rs 2,634 cr + Energy and Petrochemicals Dept Rs 4,020 cr, used as a proxy for room to fund enabling spend.
+	|
+
+Initial ecosystem maturity Z1=
+	0.2
+	~	dmnl
+	~	Kutch. I7. Assumption. GIFT City and Ahmedabad (Z2) highest; Kutch lowest.
+	|
+
+Initial ecosystem maturity Z2=
+	0.6
+	~	dmnl
+	~	North Gujarat and Ahmedabad. I7. Assumption. GIFT City and Ahmedabad (Z2) highest; Kutch lowest.
+	|
+
+Initial ecosystem maturity Z3=
+	0.4
+	~	dmnl
+	~	Saurashtra. I7. Assumption. GIFT City and Ahmedabad (Z2) highest; Kutch lowest.
+	|
+
+Initial ecosystem maturity Z4=
+	0.4
+	~	dmnl
+	~	Central Gujarat. I7. Assumption. GIFT City and Ahmedabad (Z2) highest; Kutch lowest.
+	|
+
+Initial ecosystem maturity Z5=
+	0.4
+	~	dmnl
+	~	South Gujarat. I7. Assumption. GIFT City and Ahmedabad (Z2) highest; Kutch lowest.
+	|
+
+Initial national demand=
+	1800
+	~	MW
+	~	D1. Data. India operational capacity 1,789 MW in H1 2026 (Cushman and Wakefield); Savills also puts stock at 1.8 GW IT.
+	|
+
+National demand growth=
+	0.22
+	~	1/Year
+	~	D2. Data (range). Continuous rate of 0.22 (about 25% a year), between Savills (23% CAGR to 2030) and Wood Mackenzie (40% CAGR to 2030). Test 0.15 to 0.35.
+	|
+
+Base rest of India attractiveness=
+	0.5
+	~	dmnl
+	~	D3. Assumption.
+	|
+
+Initial competing load Z1=
+	2800
+	~	MW
+	~	Kutch. D4. Data + split rule. State peak about 28,000 MW in 2026 (26.4 GW in 2025; record 29,822 MW Oct 2026), split by discom consumption shares (PGVCL 30%, DGVCL 22%, UGVCL 22%, MGVCL 10%, others 16%; CMO Oct 2026). PGVCL split 1:2 Kutch:Saurashtra; others split 10% Ahmedabad, 6% Surat (assumption).
+	|
+
+Initial competing load Z2=
+	8960
+	~	MW
+	~	North Gujarat and Ahmedabad. D4. Data + split rule. State peak about 28,000 MW in 2026 (26.4 GW in 2025; record 29,822 MW Oct 2026), split by discom consumption shares (PGVCL 30%, DGVCL 22%, UGVCL 22%, MGVCL 10%, others 16%; CMO Oct 2026). PGVCL split 1:2 Kutch:Saurashtra; others split 10% Ahmedabad, 6% Surat (assumption).
+	|
+
+Initial competing load Z3=
+	5600
+	~	MW
+	~	Saurashtra. D4. Data + split rule. State peak about 28,000 MW in 2026 (26.4 GW in 2025; record 29,822 MW Oct 2026), split by discom consumption shares (PGVCL 30%, DGVCL 22%, UGVCL 22%, MGVCL 10%, others 16%; CMO Oct 2026). PGVCL split 1:2 Kutch:Saurashtra; others split 10% Ahmedabad, 6% Surat (assumption).
+	|
+
+Initial competing load Z4=
+	2800
+	~	MW
+	~	Central Gujarat. D4. Data + split rule. State peak about 28,000 MW in 2026 (26.4 GW in 2025; record 29,822 MW Oct 2026), split by discom consumption shares (PGVCL 30%, DGVCL 22%, UGVCL 22%, MGVCL 10%, others 16%; CMO Oct 2026). PGVCL split 1:2 Kutch:Saurashtra; others split 10% Ahmedabad, 6% Surat (assumption).
+	|
+
+Initial competing load Z5=
+	7840
+	~	MW
+	~	South Gujarat. D4. Data + split rule. State peak about 28,000 MW in 2026 (26.4 GW in 2025; record 29,822 MW Oct 2026), split by discom consumption shares (PGVCL 30%, DGVCL 22%, UGVCL 22%, MGVCL 10%, others 16%; CMO Oct 2026). PGVCL split 1:2 Kutch:Saurashtra; others split 10% Ahmedabad, 6% Surat (assumption).
+	|
+
+Competing load growth=
+	0.05
+	~	1/Year
+	~	D5. Data. State peak rose from 7.7 GW (2002) to 26.4 GW (2025), about 5.4% a year (Governor, Feb 2026).
+	|
+
+Initial solar Z1=
+	12741
+	~	MW
+	~	Kutch. D6. Data + split rule. State 32,302.7 MW (May 2026, CMO). Kutch: Khavda 15.54 GW commissioned, about 80% assumed solar. Rooftop 7,408 MW split by consumption share; other ground-mounted split by assumption.
+	|
+
+Initial solar Z2=
+	7529
+	~	MW
+	~	North Gujarat and Ahmedabad. D6. Data + split rule. State 32,302.7 MW (May 2026, CMO). Kutch: Khavda 15.54 GW commissioned, about 80% assumed solar. Rooftop 7,408 MW split by consumption share; other ground-mounted split by assumption.
+	|
+
+Initial solar Z3=
+	5350
+	~	MW
+	~	Saurashtra. D6. Data + split rule. State 32,302.7 MW (May 2026, CMO). Kutch: Khavda 15.54 GW commissioned, about 80% assumed solar. Rooftop 7,408 MW split by consumption share; other ground-mounted split by assumption.
+	|
+
+Initial solar Z4=
+	2675
+	~	MW
+	~	Central Gujarat. D6. Data + split rule. State 32,302.7 MW (May 2026, CMO). Kutch: Khavda 15.54 GW commissioned, about 80% assumed solar. Rooftop 7,408 MW split by consumption share; other ground-mounted split by assumption.
+	|
+
+Initial solar Z5=
+	4008
+	~	MW
+	~	South Gujarat. D6. Data + split rule. State 32,302.7 MW (May 2026, CMO). Kutch: Khavda 15.54 GW commissioned, about 80% assumed solar. Rooftop 7,408 MW split by consumption share; other ground-mounted split by assumption.
+	|
+
+Solar additions Z1=
+	4600
+	~	MW/Year
+	~	Kutch. D7. Data + split rule. State target 105 GW renewables by 2030 from 50.4 GW (CMO, Jul 2026) is about 14.6 GW a year; about 85% solar. Khavda has 21.8 GW still to build. Zone split is an assumption.
+	|
+
+Solar additions Z2=
+	3100
+	~	MW/Year
+	~	North Gujarat and Ahmedabad. D7. Data + split rule. State target 105 GW renewables by 2030 from 50.4 GW (CMO, Jul 2026) is about 14.6 GW a year; about 85% solar. Khavda has 21.8 GW still to build. Zone split is an assumption.
+	|
+
+Solar additions Z3=
+	2350
+	~	MW/Year
+	~	Saurashtra. D7. Data + split rule. State target 105 GW renewables by 2030 from 50.4 GW (CMO, Jul 2026) is about 14.6 GW a year; about 85% solar. Khavda has 21.8 GW still to build. Zone split is an assumption.
+	|
+
+Solar additions Z4=
+	1175
+	~	MW/Year
+	~	Central Gujarat. D7. Data + split rule. State target 105 GW renewables by 2030 from 50.4 GW (CMO, Jul 2026) is about 14.6 GW a year; about 85% solar. Khavda has 21.8 GW still to build. Zone split is an assumption.
+	|
+
+Solar additions Z5=
+	1175
+	~	MW/Year
+	~	South Gujarat. D7. Data + split rule. State target 105 GW renewables by 2030 from 50.4 GW (CMO, Jul 2026) is about 14.6 GW a year; about 85% solar. Khavda has 21.8 GW still to build. Zone split is an assumption.
+	|
+
+Initial wind Z1=
+	7990
+	~	MW
+	~	Kutch. D8. Data + split rule. State 15,850.56 MW (May 2026); Kutch about 50% (7,477 of 14,821 MW, Dec 2025); the rest is in Saurashtra districts (Jamnagar, Dwarka, Amreli, Rajkot).
+	|
+
+Initial wind Z2=
+	0
+	~	MW
+	~	North Gujarat and Ahmedabad. D8. Data + split rule. State 15,850.56 MW (May 2026); Kutch about 50% (7,477 of 14,821 MW, Dec 2025); the rest is in Saurashtra districts (Jamnagar, Dwarka, Amreli, Rajkot).
+	|
+
+Initial wind Z3=
+	7861
+	~	MW
+	~	Saurashtra. D8. Data + split rule. State 15,850.56 MW (May 2026); Kutch about 50% (7,477 of 14,821 MW, Dec 2025); the rest is in Saurashtra districts (Jamnagar, Dwarka, Amreli, Rajkot).
+	|
+
+Initial wind Z4=
+	0
+	~	MW
+	~	Central Gujarat. D8. Data + split rule. State 15,850.56 MW (May 2026); Kutch about 50% (7,477 of 14,821 MW, Dec 2025); the rest is in Saurashtra districts (Jamnagar, Dwarka, Amreli, Rajkot).
+	|
+
+Initial wind Z5=
+	0
+	~	MW
+	~	South Gujarat. D8. Data + split rule. State 15,850.56 MW (May 2026); Kutch about 50% (7,477 of 14,821 MW, Dec 2025); the rest is in Saurashtra districts (Jamnagar, Dwarka, Amreli, Rajkot).
+	|
+
+Wind additions Z1=
+	800
+	~	MW/Year
+	~	Kutch. D9. Data + split rule. About 15% of the 14.6 GW a year implied by the 2030 target; Kutch and Saurashtra only.
+	|
+
+Wind additions Z2=
+	0
+	~	MW/Year
+	~	North Gujarat and Ahmedabad. D9. Data + split rule. About 15% of the 14.6 GW a year implied by the 2030 target; Kutch and Saurashtra only.
+	|
+
+Wind additions Z3=
+	1400
+	~	MW/Year
+	~	Saurashtra. D9. Data + split rule. About 15% of the 14.6 GW a year implied by the 2030 target; Kutch and Saurashtra only.
+	|
+
+Wind additions Z4=
+	0
+	~	MW/Year
+	~	Central Gujarat. D9. Data + split rule. About 15% of the 14.6 GW a year implied by the 2030 target; Kutch and Saurashtra only.
+	|
+
+Wind additions Z5=
+	0
+	~	MW/Year
+	~	South Gujarat. D9. Data + split rule. About 15% of the 14.6 GW a year implied by the 2030 target; Kutch and Saurashtra only.
+	|
+
+Initial hydro Z1=
+	0
+	~	MW
+	~	Kutch. D10. Data (published plant capacities). Sardar Sarovar about 1,450 MW and Kadana about 240 MW (Z4), Ukai about 300 MW (Z5). No scenario adds hydro.
+	|
+
+Initial hydro Z2=
+	0
+	~	MW
+	~	North Gujarat and Ahmedabad. D10. Data (published plant capacities). Sardar Sarovar about 1,450 MW and Kadana about 240 MW (Z4), Ukai about 300 MW (Z5). No scenario adds hydro.
+	|
+
+Initial hydro Z3=
+	0
+	~	MW
+	~	Saurashtra. D10. Data (published plant capacities). Sardar Sarovar about 1,450 MW and Kadana about 240 MW (Z4), Ukai about 300 MW (Z5). No scenario adds hydro.
+	|
+
+Initial hydro Z4=
+	1690
+	~	MW
+	~	Central Gujarat. D10. Data (published plant capacities). Sardar Sarovar about 1,450 MW and Kadana about 240 MW (Z4), Ukai about 300 MW (Z5). No scenario adds hydro.
+	|
+
+Initial hydro Z5=
+	300
+	~	MW
+	~	South Gujarat. D10. Data (published plant capacities). Sardar Sarovar about 1,450 MW and Kadana about 240 MW (Z4), Ukai about 300 MW (Z5). No scenario adds hydro.
+	|
+
+Hydro additions Z1=
+	0
+	~	MW/Year
+	~	Kutch. D11. Assumption.
+	|
+
+Hydro additions Z2=
+	0
+	~	MW/Year
+	~	North Gujarat and Ahmedabad. D11. Assumption.
+	|
+
+Hydro additions Z3=
+	0
+	~	MW/Year
+	~	Saurashtra. D11. Assumption.
+	|
+
+Hydro additions Z4=
+	0
+	~	MW/Year
+	~	Central Gujarat. D11. Assumption.
+	|
+
+Hydro additions Z5=
+	0
+	~	MW/Year
+	~	South Gujarat. D11. Assumption.
+	|
+
+Base chip availability=
+	0.85
+	~	dmnl
+	~	D12. Assumption.
+	|
+
+Base equipment lead time=
+	1.25
+	~	Year
+	~	D13. Data. Ministry of Power (Rajya Sabha, Mar 2026): 220 kV transformers 11-15 months, 400 kV about 15 months.
+	|
+
+IT hardware cost decline=
+	0.03
+	~	1/Year
+	~	D14. Assumption.
+	|
+
+AI share 2026=
+	0.15
+	~	dmnl
+	~	D15. Data. Wood Mackenzie: AI-dedicated 275 MW of 2.2 GW in 2025 (12.5%).
+	|
+
+AI share growth=
+	0.08
+	~	1/Year
+	~	D16. Data. Wood Mackenzie: AI-dedicated 6,546 MW of 12 GW by 2030 (55%), about 8 points a year.
+	|
+
+Base Gujarat share=
+	0.05
+	~	dmnl
+	~	P1. Assumption (anchored). Gujarat share of India capacity operating or under construction in 2026, counting Reliance phase 1: (125)/(1,789+509), about 5%. Test 0.02 to 0.15.
+	|
+
+Effect of Gujarat attractiveness on share=
+	1
+	~	dmnl
+	~	P2. Assumption.
+	|
+
+Zone share sharpness=
+	2
+	~	dmnl
+	~	P3. Assumption. Zone share = attractiveness^k / sum. k = 2 so that differences in attractiveness matter.
+	|
+
+Weight gap=
+	0.5
+	~	dmnl
+	~	P4. Assumption.
+	|
+
+Weight attractiveness=
+	0.3
+	~	dmnl
+	~	P5. Assumption.
+	|
+
+Weight utilisation=
+	0.2
+	~	dmnl
+	~	P6. Assumption.
+	|
+
+Announcement response time=
+	1
+	~	Year
+	~	P7. Assumption. Time in years for investors to turn interest into announcements.
+	|
+
+Base approval delay Z1=
+	1
+	~	Year
+	~	Kutch. P8. Data (range). Permitting typically 6-18 months in India (industry guide); midpoint 1 year.
+	|
+
+Base approval delay Z2=
+	1
+	~	Year
+	~	North Gujarat and Ahmedabad. P8. Data (range). Permitting typically 6-18 months in India (industry guide); midpoint 1 year.
+	|
+
+Base approval delay Z3=
+	1
+	~	Year
+	~	Saurashtra. P8. Data (range). Permitting typically 6-18 months in India (industry guide); midpoint 1 year.
+	|
+
+Base approval delay Z4=
+	1
+	~	Year
+	~	Central Gujarat. P8. Data (range). Permitting typically 6-18 months in India (industry guide); midpoint 1 year.
+	|
+
+Base approval delay Z5=
+	1
+	~	Year
+	~	South Gujarat. P8. Data (range). Permitting typically 6-18 months in India (industry guide); midpoint 1 year.
+	|
+
+Congestion reference starts Z1=
+	100
+	~	MW/Year
+	~	Kutch. P9. Assumption.
+	|
+
+Congestion reference starts Z2=
+	100
+	~	MW/Year
+	~	North Gujarat and Ahmedabad. P9. Assumption.
+	|
+
+Congestion reference starts Z3=
+	100
+	~	MW/Year
+	~	Saurashtra. P9. Assumption.
+	|
+
+Congestion reference starts Z4=
+	100
+	~	MW/Year
+	~	Central Gujarat. P9. Assumption.
+	|
+
+Congestion reference starts Z5=
+	100
+	~	MW/Year
+	~	South Gujarat. P9. Assumption.
+	|
+
+Congestion averaging time=
+	1
+	~	Year
+	~	P9b. Assumption. Avoids a simultaneous equation between starts and approval delay.
+	|
+
+Learning effect on approval delay=
+	0.05
+	~	dmnl
+	~	P10. Assumption. Each doubling of operating capacity cuts approval delay by 5%.
+	|
+
+Learning smoothing time=
+	2
+	~	Year
+	~	P11. Assumption.
+	|
+
+Learning reference capacity=
+	100
+	~	MW
+	~	P11b. Assumption. Learning is counted from at least 100 MW, so zones starting near zero do not show unrealistic learning.
+	|
+
+Construction time=
+	1
+	~	Year
+	~	P12. Data. Physical build 10-12 months (CtrlS, 2026). With 1.25 years of equipment lead time, total 2.25 years, matching the 24-30 month greenfield cycle (CapitaLand, AIM 2026).
+	|
+
+Asset life=
+	15
+	~	Year
+	~	P13. Assumption. 15-year service life; plausible range 10 to 20 years.
+	|
+
+Land per MW=
+	0.4
+	~	ha/MW
+	~	P14. Data. About 10 acres for a 10 MW facility including expansion space (Takshashila, Oct 2025). Range 0.04 (dense campus) to 0.6 (AI campus).
+	|
+
+Hardware delivery lag=
+	0.5
+	~	Year
+	~	H1. Assumption.
+	|
+
+Power per MW=
+	1.6
+	~	dmnl
+	~	E1. Data. Indian data centres PUE 1.3-1.6; 1.6 assumed for 2024 (Takshashila, Oct 2025).
+	|
+
+AI power uplift=
+	0.2
+	~	dmnl
+	~	E2. Assumption.
+	|
+
+Dry cooling power uplift=
+	0.1
+	~	dmnl
+	~	E3. Assumption.
+	|
+
+Grid spending share=
+	0.1
+	~	1/Year
+	~	E4. Assumption.
+	|
+
+Target headroom fraction=
+	0.15
+	~	dmnl
+	~	E5. Assumption.
+	|
+
+Grid cost per MW=
+	0.6
+	~	INRcr/MW
+	~	E6. Data. Green Energy Corridor Phase II: about Rs 602 crore per GW of generation supported.
+	|
+
+Grid build time=
+	3
+	~	Year
+	~	E7. Assumption. 3-year grid build time; plausible range 2 to 5 years.
+	|
+
+Headroom for full reliability=
+	0.2
+	~	dmnl
+	~	E8. Assumption.
+	|
+
+Base electricity cost=
+	6.5
+	~	INR/kWh
+	~	E9. Data (range). Gujarat discom average cost of supply Rs 6.25-7.61/kWh (2023-24, GERC data); Dholera power Rs 5.80/unit (NICDC).
+	|
+
+Scarcity effect on cost=
+	0.3
+	~	dmnl
+	~	E10. Assumption.
+	|
+
+Renewable effect on cost=
+	0.15
+	~	dmnl
+	~	E11. Assumption.
+	|
+
+Tariff pass through=
+	0.0002
+	~	INR/kWh/(INRcr/Year)
+	~	E12. Assumption.
+	|
+
+Tariff recovery lag=
+	2
+	~	Year
+	~	E13. Assumption.
+	|
+
+Firm factor solar=
+	0.1
+	~	dmnl
+	~	E14. Assumption (evidence). Set at 0.1: the state peak is in the evening and Gujarat buys power at evening peak despite about 10 GW of midday solar (Dec 2025).
+	|
+
+Firm factor wind=
+	0.3
+	~	dmnl
+	~	E15. Assumption. Share of installed wind capacity counted as firm supply; plausible range 0.2 to 0.4.
+	|
+
+Firm factor hydro=
+	0.5
+	~	dmnl
+	~	E16. Assumption. Share of installed hydro capacity counted as firm supply; plausible range 0.3 to 0.7.
+	|
+
+Grid emission factor=
+	0.727
+	~	tCO2/(MW*h)
+	~	E17. Data. CEA CO2 Baseline Database v20: weighted average 0.727 tCO2/MWh (FY 2023-24). A later CEA figure of 0.675 is cited; use as low case.
+	|
+
+Hours per year=
+	8760
+	~	h/Year
+	~	E18. Fixed.
+	|
+
+Water supply Z1=
+	60
+	~	ML/day
+	~	Kutch. W1. Assumption. Water available to data centres. Sized so the 7.5 GW state target could be cooled; Kutch lowest (water-scarce); Jamnagar includes seawater desalination (Reliance/Meta).
+	|
+
+Water supply Z2=
+	150
+	~	ML/day
+	~	North Gujarat and Ahmedabad. W1. Assumption. Water available to data centres. Sized so the 7.5 GW state target could be cooled; Kutch lowest (water-scarce); Jamnagar includes seawater desalination (Reliance/Meta).
+	|
+
+Water supply Z3=
+	150
+	~	ML/day
+	~	Saurashtra. W1. Assumption. Water available to data centres. Sized so the 7.5 GW state target could be cooled; Kutch lowest (water-scarce); Jamnagar includes seawater desalination (Reliance/Meta).
+	|
+
+Water supply Z4=
+	100
+	~	ML/day
+	~	Central Gujarat. W1. Assumption. Water available to data centres. Sized so the 7.5 GW state target could be cooled; Kutch lowest (water-scarce); Jamnagar includes seawater desalination (Reliance/Meta).
+	|
+
+Water supply Z5=
+	120
+	~	ML/day
+	~	South Gujarat. W1. Assumption. Water available to data centres. Sized so the 7.5 GW state target could be cooled; Kutch lowest (water-scarce); Jamnagar includes seawater desalination (Reliance/Meta).
+	|
+
+Water per MW=
+	0.07
+	~	ML/day/MW
+	~	W2. Data. About 25.5 million litres per MW per year in Indian conditions (Takshashila, Oct 2025) = 0.07 ML/day per MW.
+	|
+
+Dry cooling water saving=
+	0.8
+	~	dmnl
+	~	W3. Assumption.
+	|
+
+Base dry cooling share=
+	0.3
+	~	dmnl
+	~	W4. Assumption.
+	|
+
+Water scarcity response=
+	0.5
+	~	dmnl
+	~	W5. Assumption.
+	|
+
+Cost response=
+	0.2
+	~	dmnl
+	~	W6. Assumption.
+	|
+
+AI response=
+	0.3
+	~	dmnl
+	~	W7. Assumption.
+	|
+
+Cooling adjustment time=
+	2
+	~	Year
+	~	W8. Assumption. Avoids simultaneous equations through cooling choice.
+	|
+
+Base land release Z1=
+	100
+	~	ha/Year
+	~	Kutch. L1. Assumption. 5% of initial land per year.
+	|
+
+Base land release Z2=
+	150
+	~	ha/Year
+	~	North Gujarat and Ahmedabad. L1. Assumption. 5% of initial land per year.
+	|
+
+Base land release Z3=
+	75
+	~	ha/Year
+	~	Saurashtra. L1. Assumption. 5% of initial land per year.
+	|
+
+Base land release Z4=
+	25
+	~	ha/Year
+	~	Central Gujarat. L1. Assumption. 5% of initial land per year.
+	|
+
+Base land release Z5=
+	25
+	~	ha/Year
+	~	South Gujarat. L1. Assumption. 5% of initial land per year.
+	|
+
+Base land price Z1=
+	1
+	~	INRcr/ha
+	~	Kutch. L2. Data + assumption. Z2: Dholera allotment Rs 2,750/m2 = Rs 2.75 cr/ha (NICDC). GIDC estates range Rs 650-8,420/m2 (FY 2024-25). Other zones by assumption.
+	|
+
+Base land price Z2=
+	2.75
+	~	INRcr/ha
+	~	North Gujarat and Ahmedabad. L2. Data + assumption. Z2: Dholera allotment Rs 2,750/m2 = Rs 2.75 cr/ha (NICDC). GIDC estates range Rs 650-8,420/m2 (FY 2024-25). Other zones by assumption.
+	|
+
+Base land price Z3=
+	1.5
+	~	INRcr/ha
+	~	Saurashtra. L2. Data + assumption. Z2: Dholera allotment Rs 2,750/m2 = Rs 2.75 cr/ha (NICDC). GIDC estates range Rs 650-8,420/m2 (FY 2024-25). Other zones by assumption.
+	|
+
+Base land price Z4=
+	4
+	~	INRcr/ha
+	~	Central Gujarat. L2. Data + assumption. Z2: Dholera allotment Rs 2,750/m2 = Rs 2.75 cr/ha (NICDC). GIDC estates range Rs 650-8,420/m2 (FY 2024-25). Other zones by assumption.
+	|
+
+Base land price Z5=
+	5
+	~	INRcr/ha
+	~	South Gujarat. L2. Data + assumption. Z2: Dholera allotment Rs 2,750/m2 = Rs 2.75 cr/ha (NICDC). GIDC estates range Rs 650-8,420/m2 (FY 2024-25). Other zones by assumption.
+	|
+
+Land scarcity effect=
+	0.5
+	~	dmnl
+	~	L3. Assumption.
+	|
+
+Price effect on release=
+	0.5
+	~	dmnl
+	~	L4. Assumption.
+	|
+
+Land release lag=
+	2
+	~	Year
+	~	L5. Assumption.
+	|
+
+Base capex per MW=
+	75
+	~	INRcr/MW
+	~	C1. Data. Rs 70-75 crore per MW (CRISIL via Gujarat Samachar, 2025); minister: Rs 70,000 cr to 1 lakh cr per GW (Jul 2026); Dholera MoU Rs 25,000 cr for 250 MW.
+	|
+
+Hardware share of capex=
+	0.4
+	~	dmnl
+	~	C2. Data. JM Financial: colocation shell about Rs 46.5 cr/MW; the rest of a Rs 75 cr/MW total (about 38%) is IT hardware.
+	|
+
+AI capex uplift=
+	0.3
+	~	dmnl
+	~	C3. Assumption.
+	|
+
+Tight grid capex uplift=
+	0.1
+	~	dmnl
+	~	C4. Assumption.
+	|
+
+Dry cooling capex uplift=
+	0.05
+	~	dmnl
+	~	C5. Assumption.
+	|
+
+Ecosystem build up time=
+	3
+	~	Year
+	~	X1. Assumption.
+	|
+
+Capacity for full ecosystem Z1=
+	500
+	~	MW
+	~	Kutch. X2. Assumption.
+	|
+
+Capacity for full ecosystem Z2=
+	500
+	~	MW
+	~	North Gujarat and Ahmedabad. X2. Assumption.
+	|
+
+Capacity for full ecosystem Z3=
+	500
+	~	MW
+	~	Saurashtra. X2. Assumption.
+	|
+
+Capacity for full ecosystem Z4=
+	500
+	~	MW
+	~	Central Gujarat. X2. Assumption.
+	|
+
+Capacity for full ecosystem Z5=
+	500
+	~	MW
+	~	South Gujarat. X2. Assumption.
+	|
+
+Workforce weight=
+	0.3
+	~	dmnl
+	~	X3. Assumption.
+	|
+
+Workers per MW=
+	3
+	~	persons/MW
+	~	X4. Data (range). About 1,000 permanent jobs per GW (The Week, 2026) to about 150 engineers per 30-50 MW (industry, 2026).
+	|
+
+Skills formation time=
+	2
+	~	Year
+	~	X5. Assumption.
+	|
+
+Weight infrastructure margin=
+	0.3
+	~	dmnl
+	~	A1. Assumption.
+	|
+
+Weight grid reliability=
+	0.15
+	~	dmnl
+	~	A2. Assumption.
+	|
+
+Weight electricity cost=
+	0.15
+	~	dmnl
+	~	A3. Assumption.
+	|
+
+Weight capex=
+	0.15
+	~	dmnl
+	~	A4. Assumption.
+	|
+
+Weight ecosystem=
+	0.15
+	~	dmnl
+	~	A5. Assumption.
+	|
+
+Weight incentives=
+	0.1
+	~	dmnl
+	~	A6. Assumption.
+	|
+
+Incentive level for full effect=
+	0.25
+	~	dmnl
+	~	A7. Assumption.
+	|
+
+Reference headroom fraction=
+	0.2
+	~	dmnl
+	~	A8. Assumption.
+	|
+
+Reference water margin Z1=
+	12
+	~	ML/day
+	~	Kutch. A9. Assumption. 20% of water supply.
+	|
+
+Reference water margin Z2=
+	30
+	~	ML/day
+	~	North Gujarat and Ahmedabad. A9. Assumption. 20% of water supply.
+	|
+
+Reference water margin Z3=
+	30
+	~	ML/day
+	~	Saurashtra. A9. Assumption. 20% of water supply.
+	|
+
+Reference water margin Z4=
+	20
+	~	ML/day
+	~	Central Gujarat. A9. Assumption. 20% of water supply.
+	|
+
+Reference water margin Z5=
+	24
+	~	ML/day
+	~	South Gujarat. A9. Assumption. 20% of water supply.
+	|
+
+Reference land Z1=
+	400
+	~	ha
+	~	Kutch. A10. Assumption. 20% of initial land.
+	|
+
+Reference land Z2=
+	600
+	~	ha
+	~	North Gujarat and Ahmedabad. A10. Assumption. 20% of initial land.
+	|
+
+Reference land Z3=
+	300
+	~	ha
+	~	Saurashtra. A10. Assumption. 20% of initial land.
+	|
+
+Reference land Z4=
+	100
+	~	ha
+	~	Central Gujarat. A10. Assumption. 20% of initial land.
+	|
+
+Reference land Z5=
+	100
+	~	ha
+	~	South Gujarat. A10. Assumption. 20% of initial land.
+	|
+
+Economic value per MW=
+	9.2
+	~	INRcr/(Year*MW)
+	~	F1. Data. Colocation about Rs 7,700 per kW per month (JM Financial, Mar 2025) = Rs 9.2 cr per MW per year.
+	|
+
+Tax share=
+	0.1
+	~	dmnl
+	~	F2. Assumption.
+	|
+
+Fiscal lag=
+	1
+	~	Year
+	~	F3. Assumption.
+	|
+
+Base policy incentives=
+	0.15
+	~	dmnl
+	~	F4. Data (derived). Data Centre Policy 2026-29: 2.5% capital subsidy (Dholera), up to 4% interest subsidy for 10 years (cap Rs 25 cr a year), Rs 1/unit power subsidy for 20 years, SGST reimbursement; total capped at 75% of eligible investment. Present value estimated at about 15% of capex.
+	|
+
+Max incentive commitments per year=
+	2
+	~	1/Year
+	~	F5. Assumption (derived). New subsidy commitments per year may be up to this multiple of fiscal capacity: payouts of at most 20% of the budget a year (0.2) x 10-year disbursement = 2.
+	|
+
+Incentive disbursement time=
+	10
+	~	Year
+	~	F6. Data (derived). Policy 2026-29 disburses incentives over 20 years, at most 5% of the eligible amount a year (Power Peak Digest, Jul 2026); average payout about 10 years.
+	|
+
+Policy start year=
+	2027
+	~	Year
+	~	S. Scenarios start here.
+	|
+
+S1 dedicated grid budget=
+	1000
+	~	INRcr/Year
+	~	S1. Grid-first: Rs 1,000 crore a year, about a quarter of the Energy and Petrochemicals Department budget for 2026-27 (Rs 4,020 crore). Assumption; test 500 to 2,000.
+	|
+
+S2 incentive increase=
+	0.1
+	~	dmnl
+	~	S2. Incentive-led: +10 points of capex.
+	|
+
+S3 renewable additions factor=
+	2
+	~	dmnl
+	~	S3. Renewable-led: solar and wind additions doubled in the push zones.
+	|
+
+S4 extra demand growth=
+	0.12
+	~	1/Year
+	~	S4. AI demand surge: national demand grows at about 0.34 a year instead of 0.22, which is the 40 per cent a year (continuous 0.336) that Wood Mackenzie projects for India to 2030. Extra rate = 0.336 - 0.22 = about 0.12. Test 0.06 to 0.18.
+	|
+
+S4 surge end year=
+	2030
+	~	Year
+	~	S4. AI demand surge: the extra growth runs from the policy start year to 2030, the horizon of the Wood Mackenzie forecast; after that growth returns to the base rate.
+	|
+
+Renewable push zones Z1=
+	1
+	~	dmnl
+	~	Kutch. S3b. Kutch and Saurashtra.
+	|
+
+Renewable push zones Z2=
+	0
+	~	dmnl
+	~	North Gujarat and Ahmedabad. S3b. Kutch and Saurashtra.
+	|
+
+Renewable push zones Z3=
+	1
+	~	dmnl
+	~	Saurashtra. S3b. Kutch and Saurashtra.
+	|
+
+Renewable push zones Z4=
+	0
+	~	dmnl
+	~	Central Gujarat. S3b. Kutch and Saurashtra.
+	|
+
+Renewable push zones Z5=
+	0
+	~	dmnl
+	~	South Gujarat. S3b. Kutch and Saurashtra.
+	|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME =
+	2036
+	~	Year
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME =
+	2026
+	~	Year
+	~	The initial time for the simulation.
+	|
+
+SAVEPER =
+	
+        TIME STEP
+	~	Year [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP =
+	0.25
+	~	Year [0,?]
+	~	Quarterly (decision 10). Integration: Euler.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*Gujarat level (state totals, budget, cumulative outputs)
+$192-192-192,0,Times New Roman|12||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,100,0
+11,1,0,128,656,6,8,34,3,0,0,1,0,0,0
+10,2,Tax revenue,128,678,45,12,40,3,0,0,-1,0,0,0
+11,3,0,448,656,6,8,34,3,0,0,1,0,0,0
+10,4,Incentive spending,448,678,45,12,40,3,0,0,-1,0,0,0
+11,5,0,872,608,6,8,34,3,0,0,1,0,0,0
+10,6,Total emissions rate,872,630,45,12,40,3,0,0,-1,0,0,0
+11,7,0,872,768,6,8,34,3,0,0,1,0,0,0
+10,8,Total benefit rate,872,790,45,12,40,3,0,0,-1,0,0,0
+11,9,0,704,848,6,8,34,3,0,0,1,0,0,0
+10,10,Total public spending rate,704,870,45,12,40,3,0,0,-1,0,0,0
+10,11,Rest of India attractiveness,88,1016,45,12,8,3,0,0,0,0,0,0
+10,12,Gujarat share of national intake,264,1016,45,12,8,3,0,0,0,0,0,0
+10,13,Gujarat attractiveness,456,1016,45,12,8,3,0,0,0,0,0,0
+10,14,Digital demand,88,1104,45,12,8,3,0,0,0,0,0,0
+10,15,Gujarat intake,264,1104,45,12,8,3,0,0,0,0,0,0
+10,16,Policy incentives,1000,1224,45,12,8,3,0,0,0,0,0,0
+10,17,Equipment lead time,832,1296,45,12,8,3,0,0,0,0,0,0
+10,18,Chip and hardware availability,1200,1184,45,12,8,3,0,0,0,0,0,0
+10,19,Gujarat operating capacity,1224,1528,45,12,8,3,0,0,0,0,0,0
+10,20,IT hardware cost,1000,88,45,12,8,3,0,0,0,0,0,0
+10,21,Fiscal capacity,264,656,55,22,3,3,0,0,0,0,0,0
+10,22,Cumulative carbon emissions,1008,608,55,22,3,3,0,0,0,0,0,0
+10,23,Cumulative economic benefit,1008,768,55,22,3,3,0,0,0,0,0,0
+10,24,Cumulative public spending,832,848,55,22,3,3,0,0,0,0,0,0
+10,25,Public spending per MW,1008,856,45,12,8,3,0,0,0,0,0,0
+10,26,Emissions per unit benefit,1200,688,45,12,8,3,0,0,0,0,0,0
+10,27,Scenario number,1200,104,45,12,8,3,0,0,0,0,0,0
+10,28,Dedicated grid budget,1440,56,45,12,8,3,0,0,0,0,0,0
+10,29,Incentive increase,1440,104,45,12,8,3,0,0,0,0,0,0
+10,30,Renewable additions multiplier,1440,152,45,12,8,3,0,0,0,0,0,0
+10,31,AI surge active,1440,200,45,12,8,3,0,0,0,0,0,0
+1,32,1,21,4,0,0,22,0,0,0,-1--1--1,,1|(196,656)|
+12,33,48,40,656,10,8,0,3,0,0,-1,0,0,0
+1,34,1,33,100,0,0,22,0,0,0,-1--1--1,,1|(84,656)|
+12,35,48,536,656,10,8,0,3,0,0,-1,0,0,0
+1,36,3,35,4,0,0,22,0,0,0,-1--1--1,,1|(492,656)|
+1,37,3,21,100,0,0,22,0,0,0,-1--1--1,,1|(356,656)|
+1,38,9,24,4,0,0,22,0,0,0,-1--1--1,,1|(768,848)|
+12,39,48,632,848,10,8,0,3,0,0,-1,0,0,0
+1,40,9,39,100,0,0,22,0,0,0,-1--1--1,,1|(668,848)|
+1,41,5,22,4,0,0,22,0,0,0,-1--1--1,,1|(940,608)|
+12,42,48,796,608,10,8,0,3,0,0,-1,0,0,0
+1,43,5,42,100,0,0,22,0,0,0,-1--1--1,,1|(834,608)|
+1,44,7,23,4,0,0,22,0,0,0,-1--1--1,,1|(940,768)|
+12,45,48,796,768,10,8,0,3,0,0,-1,0,0,0
+1,46,7,45,100,0,0,22,0,0,0,-1--1--1,,1|(834,768)|
+1,47,14,15,0,0,43,0,0,64,0,-1--1--1,,1|(176,1118)|
+1,48,12,15,0,0,43,0,0,64,0,-1--1--1,,1|(256,1060)|
+1,49,11,12,0,0,45,0,0,64,0,-1--1--1,,1|(176,1030)|
+1,50,13,12,0,0,43,0,0,64,0,-1--1--1,,1|(360,1000)|
+1,51,21,16,0,0,43,0,0,64,0,-1--1--1,,1|(632,940)|
+1,52,16,3,0,0,43,0,0,64,0,-1--1--1,,1|(769,895)|
+1,53,21,3,0,0,43,0,0,64,0,-1--1--1,,1|(356,711)|
+1,54,24,25,0,0,43,0,0,64,0,-1--1--1,,1|(919,866)|
+1,55,19,25,0,0,45,0,0,64,0,-1--1--1,,1|(1169,1174)|
+1,56,22,26,0,0,43,0,0,64,0,-1--1--1,,1|(1097,663)|
+1,57,23,26,0,0,45,0,0,64,0,-1--1--1,,1|(1110,743)|
+1,58,3,9,0,0,43,0,0,64,0,-1--1--1,,1|(560,772)|
+1,59,27,28,0,0,0,0,0,64,0,-1--1--1,,1|(1323,99)|
+1,60,27,29,0,0,0,0,0,64,0,-1--1--1,,1|(1320,123)|
+1,61,27,30,0,0,0,0,0,64,0,-1--1--1,,1|(1316,147)|
+1,62,29,16,0,0,0,0,0,64,0,-1--1--1,,1|(1130,628)|
+1,63,28,9,0,0,0,0,0,64,0,-1--1--1,,1|(1008,393)|
+1,64,27,31,0,0,0,0,0,64,0,-1--1--1,,1|(1312,171)|
+1,65,31,14,0,0,0,0,0,64,0,-1--1--1,,1|(691,543)|
+*Z1 Kutch - Pipeline
+$192-192-192,0,Times New Roman|12||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,100,0
+11,1,0,200,480,6,8,34,3,0,0,1,0,0,0
+10,2,Announcements Z1,200,502,45,12,40,3,0,0,-1,0,0,0
+11,3,0,496,480,6,8,34,3,0,0,1,0,0,0
+10,4,Construction starts Z1,496,502,45,12,40,3,0,0,-1,0,0,0
+11,5,0,832,480,6,8,34,3,0,0,1,0,0,0
+10,6,Commissioning Z1,832,502,45,12,40,3,0,0,-1,0,0,0
+11,7,0,1184,480,6,8,34,3,0,0,1,0,0,0
+10,8,Retirement and refresh Z1,1184,502,45,12,40,3,0,0,-1,0,0,0
+10,9,Rest of India attractiveness,88,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,10,Gujarat share of national intake,264,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,11,Gujarat attractiveness,456,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,12,Zone share of intake Z1,640,96,45,12,8,3,0,0,0,0,0,0
+10,13,Digital demand,88,184,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,14,Gujarat intake,264,184,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,15,Zone allocated demand Z1,640,184,45,12,8,3,0,0,0,0,0,0
+10,16,Capacity gap Z1,456,264,45,12,8,3,0,0,0,0,0,0
+10,17,Investor interest Z1,264,336,45,12,8,3,0,0,0,0,0,0
+10,18,Zone attractiveness Z1,800,240,45,12,8,3,0,0,0,0,0,0
+10,19,Grid reliability Z1,1000,160,45,12,8,3,0,0,0,0,0,0
+10,20,Electricity cost Z1,1000,208,45,12,8,3,0,0,0,0,0,0
+10,21,Capex Z1,1000,256,45,12,8,3,0,0,0,0,0,0
+10,22,Policy incentives,1000,304,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,23,Infrastructure margin Z1,608,360,45,12,8,3,0,0,0,0,0,0
+10,24,Announced pipeline Z1,328,480,55,22,3,3,0,0,0,0,0,0
+10,25,Under construction capacity Z1,664,480,55,22,3,3,0,0,0,0,0,0
+10,26,Operating capacity Z1,1008,480,55,22,3,3,0,0,0,0,0,0
+10,27,Approval delay Z1,344,616,45,12,8,3,0,0,0,0,0,0
+10,28,Equipment lead time,832,376,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,29,Chip and hardware availability,1200,264,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,30,Utilisation of built capacity Z1,1200,360,45,12,8,3,0,0,0,0,0,0
+10,31,Ecosystem maturity Z1,720,656,45,12,8,3,0,0,0,0,0,0
+10,32,Skilled workforce Z1,944,656,45,12,8,3,0,0,0,0,0,0
+10,33,Gujarat operating capacity,1224,608,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,34,Zone share of capacity Z1,1424,608,45,12,8,3,0,0,0,0,0,0
+1,35,1,24,4,0,0,22,0,0,0,-1--1--1,,1|(264,480)|
+12,36,48,120,480,10,8,0,3,0,0,-1,0,0,0
+1,37,1,36,100,0,0,22,0,0,0,-1--1--1,,1|(160,480)|
+1,38,3,25,4,0,0,22,0,0,0,-1--1--1,,1|(580,480)|
+1,39,3,24,100,0,0,22,0,0,0,-1--1--1,,1|(412,480)|
+1,40,5,26,4,0,0,22,0,0,0,-1--1--1,,1|(920,480)|
+1,41,5,25,100,0,0,22,0,0,0,-1--1--1,,1|(748,480)|
+12,42,48,1280,480,10,8,0,3,0,0,-1,0,0,0
+1,43,7,42,4,0,0,22,0,0,0,-1--1--1,,1|(1232,480)|
+1,44,7,26,100,0,0,22,0,0,0,-1--1--1,,1|(1096,480)|
+1,45,18,12,0,0,43,0,0,64,0,-1--1--1,,1|(731,155)|
+1,46,11,12,0,0,45,0,0,64,0,-1--1--1,,1|(548,110)|
+1,47,14,15,0,0,43,0,0,64,0,-1--1--1,,1|(452,214)|
+1,48,12,15,0,0,43,0,0,64,0,-1--1--1,,1|(632,140)|
+1,49,15,16,0,0,43,0,0,64,0,-1--1--1,,1|(541,209)|
+1,50,26,16,0,0,45,0,0,64,0,-1--1--1,,1|(749,327)|
+1,51,25,16,0,0,45,0,0,64,0,-1--1--1,,1|(570,361)|
+1,52,16,17,0,0,43,0,0,64,0,-1--1--1,,1|(354,284)|
+1,53,18,17,0,0,43,0,0,64,0,-1--1--1,,1|(541,341)|
+1,54,17,1,0,0,43,0,0,64,0,-1--1--1,,1|(232,408)|
+1,55,27,3,0,0,45,0,0,64,0,-1--1--1,,1|(454,586)|
+1,56,23,3,0,0,43,0,0,64,0,-1--1--1,,1|(542,411)|
+1,57,3,27,0,0,43,0,0,64,0,-1--1--1,,1|(386,510)|
+1,58,26,27,0,0,45,0,0,64,0,-1--1--1,,1|(676,548)|
+1,59,23,18,0,0,43,0,0,64,0,-1--1--1,,1|(713,315)|
+1,60,19,18,0,0,43,0,0,64,0,-1--1--1,,1|(893,184)|
+1,61,20,18,0,0,45,0,0,64,0,-1--1--1,,1|(897,208)|
+1,62,21,18,0,0,45,0,0,64,0,-1--1--1,,1|(901,232)|
+1,63,31,18,0,0,43,0,0,64,0,-1--1--1,,1|(739,444)|
+1,64,32,31,0,0,43,0,0,64,0,-1--1--1,,1|(832,656)|
+1,65,26,31,0,0,43,0,0,64,0,-1--1--1,,1|(864,568)|
+1,66,26,32,0,0,43,0,0,64,0,-1--1--1,,1|(976,568)|
+1,67,22,18,0,0,43,0,0,64,0,-1--1--1,,1|(905,256)|
+1,68,29,30,0,0,43,0,0,64,0,-1--1--1,,1|(1192,312)|
+1,69,26,30,0,0,45,0,0,64,0,-1--1--1,,1|(1122,448)|
+1,70,30,17,0,0,43,0,0,64,0,-1--1--1,,1|(734,235)|
+1,71,28,5,0,0,45,0,0,64,0,-1--1--1,,1|(823,428)|
+1,72,3,5,0,0,43,0,0,64,0,-1--1--1,,1|(664,372)|
+1,73,26,34,0,0,43,0,0,64,0,-1--1--1,,1|(1205,577)|
+1,74,33,34,0,0,45,0,0,64,0,-1--1--1,,1|(1324,624)|
+*Z2 North Gujarat and Ahmedabad - Pipeline
+$192-192-192,0,Times New Roman|12||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,100,0
+11,1,0,200,480,6,8,34,3,0,0,1,0,0,0
+10,2,Announcements Z2,200,502,45,12,40,3,0,0,-1,0,0,0
+11,3,0,496,480,6,8,34,3,0,0,1,0,0,0
+10,4,Construction starts Z2,496,502,45,12,40,3,0,0,-1,0,0,0
+11,5,0,832,480,6,8,34,3,0,0,1,0,0,0
+10,6,Commissioning Z2,832,502,45,12,40,3,0,0,-1,0,0,0
+11,7,0,1184,480,6,8,34,3,0,0,1,0,0,0
+10,8,Retirement and refresh Z2,1184,502,45,12,40,3,0,0,-1,0,0,0
+10,9,Rest of India attractiveness,88,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,10,Gujarat share of national intake,264,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,11,Gujarat attractiveness,456,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,12,Zone share of intake Z2,640,96,45,12,8,3,0,0,0,0,0,0
+10,13,Digital demand,88,184,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,14,Gujarat intake,264,184,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,15,Zone allocated demand Z2,640,184,45,12,8,3,0,0,0,0,0,0
+10,16,Capacity gap Z2,456,264,45,12,8,3,0,0,0,0,0,0
+10,17,Investor interest Z2,264,336,45,12,8,3,0,0,0,0,0,0
+10,18,Zone attractiveness Z2,800,240,45,12,8,3,0,0,0,0,0,0
+10,19,Grid reliability Z2,1000,160,45,12,8,3,0,0,0,0,0,0
+10,20,Electricity cost Z2,1000,208,45,12,8,3,0,0,0,0,0,0
+10,21,Capex Z2,1000,256,45,12,8,3,0,0,0,0,0,0
+10,22,Policy incentives,1000,304,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,23,Infrastructure margin Z2,608,360,45,12,8,3,0,0,0,0,0,0
+10,24,Announced pipeline Z2,328,480,55,22,3,3,0,0,0,0,0,0
+10,25,Under construction capacity Z2,664,480,55,22,3,3,0,0,0,0,0,0
+10,26,Operating capacity Z2,1008,480,55,22,3,3,0,0,0,0,0,0
+10,27,Approval delay Z2,344,616,45,12,8,3,0,0,0,0,0,0
+10,28,Equipment lead time,832,376,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,29,Chip and hardware availability,1200,264,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,30,Utilisation of built capacity Z2,1200,360,45,12,8,3,0,0,0,0,0,0
+10,31,Ecosystem maturity Z2,720,656,45,12,8,3,0,0,0,0,0,0
+10,32,Skilled workforce Z2,944,656,45,12,8,3,0,0,0,0,0,0
+10,33,Gujarat operating capacity,1224,608,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,34,Zone share of capacity Z2,1424,608,45,12,8,3,0,0,0,0,0,0
+1,35,1,24,4,0,0,22,0,0,0,-1--1--1,,1|(264,480)|
+12,36,48,120,480,10,8,0,3,0,0,-1,0,0,0
+1,37,1,36,100,0,0,22,0,0,0,-1--1--1,,1|(160,480)|
+1,38,3,25,4,0,0,22,0,0,0,-1--1--1,,1|(580,480)|
+1,39,3,24,100,0,0,22,0,0,0,-1--1--1,,1|(412,480)|
+1,40,5,26,4,0,0,22,0,0,0,-1--1--1,,1|(920,480)|
+1,41,5,25,100,0,0,22,0,0,0,-1--1--1,,1|(748,480)|
+12,42,48,1280,480,10,8,0,3,0,0,-1,0,0,0
+1,43,7,42,4,0,0,22,0,0,0,-1--1--1,,1|(1232,480)|
+1,44,7,26,100,0,0,22,0,0,0,-1--1--1,,1|(1096,480)|
+1,45,18,12,0,0,43,0,0,64,0,-1--1--1,,1|(731,155)|
+1,46,11,12,0,0,45,0,0,64,0,-1--1--1,,1|(548,110)|
+1,47,14,15,0,0,43,0,0,64,0,-1--1--1,,1|(452,214)|
+1,48,12,15,0,0,43,0,0,64,0,-1--1--1,,1|(632,140)|
+1,49,15,16,0,0,43,0,0,64,0,-1--1--1,,1|(541,209)|
+1,50,26,16,0,0,45,0,0,64,0,-1--1--1,,1|(749,327)|
+1,51,25,16,0,0,45,0,0,64,0,-1--1--1,,1|(570,361)|
+1,52,16,17,0,0,43,0,0,64,0,-1--1--1,,1|(354,284)|
+1,53,18,17,0,0,43,0,0,64,0,-1--1--1,,1|(541,341)|
+1,54,17,1,0,0,43,0,0,64,0,-1--1--1,,1|(232,408)|
+1,55,27,3,0,0,45,0,0,64,0,-1--1--1,,1|(454,586)|
+1,56,23,3,0,0,43,0,0,64,0,-1--1--1,,1|(542,411)|
+1,57,3,27,0,0,43,0,0,64,0,-1--1--1,,1|(386,510)|
+1,58,26,27,0,0,45,0,0,64,0,-1--1--1,,1|(676,548)|
+1,59,23,18,0,0,43,0,0,64,0,-1--1--1,,1|(713,315)|
+1,60,19,18,0,0,43,0,0,64,0,-1--1--1,,1|(893,184)|
+1,61,20,18,0,0,45,0,0,64,0,-1--1--1,,1|(897,208)|
+1,62,21,18,0,0,45,0,0,64,0,-1--1--1,,1|(901,232)|
+1,63,31,18,0,0,43,0,0,64,0,-1--1--1,,1|(739,444)|
+1,64,32,31,0,0,43,0,0,64,0,-1--1--1,,1|(832,656)|
+1,65,26,31,0,0,43,0,0,64,0,-1--1--1,,1|(864,568)|
+1,66,26,32,0,0,43,0,0,64,0,-1--1--1,,1|(976,568)|
+1,67,22,18,0,0,43,0,0,64,0,-1--1--1,,1|(905,256)|
+1,68,29,30,0,0,43,0,0,64,0,-1--1--1,,1|(1192,312)|
+1,69,26,30,0,0,45,0,0,64,0,-1--1--1,,1|(1122,448)|
+1,70,30,17,0,0,43,0,0,64,0,-1--1--1,,1|(734,235)|
+1,71,28,5,0,0,45,0,0,64,0,-1--1--1,,1|(823,428)|
+1,72,3,5,0,0,43,0,0,64,0,-1--1--1,,1|(664,372)|
+1,73,26,34,0,0,43,0,0,64,0,-1--1--1,,1|(1205,577)|
+1,74,33,34,0,0,45,0,0,64,0,-1--1--1,,1|(1324,624)|
+*Z3 Saurashtra - Pipeline
+$192-192-192,0,Times New Roman|12||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,100,0
+11,1,0,200,480,6,8,34,3,0,0,1,0,0,0
+10,2,Announcements Z3,200,502,45,12,40,3,0,0,-1,0,0,0
+11,3,0,496,480,6,8,34,3,0,0,1,0,0,0
+10,4,Construction starts Z3,496,502,45,12,40,3,0,0,-1,0,0,0
+11,5,0,832,480,6,8,34,3,0,0,1,0,0,0
+10,6,Commissioning Z3,832,502,45,12,40,3,0,0,-1,0,0,0
+11,7,0,1184,480,6,8,34,3,0,0,1,0,0,0
+10,8,Retirement and refresh Z3,1184,502,45,12,40,3,0,0,-1,0,0,0
+10,9,Rest of India attractiveness,88,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,10,Gujarat share of national intake,264,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,11,Gujarat attractiveness,456,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,12,Zone share of intake Z3,640,96,45,12,8,3,0,0,0,0,0,0
+10,13,Digital demand,88,184,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,14,Gujarat intake,264,184,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,15,Zone allocated demand Z3,640,184,45,12,8,3,0,0,0,0,0,0
+10,16,Capacity gap Z3,456,264,45,12,8,3,0,0,0,0,0,0
+10,17,Investor interest Z3,264,336,45,12,8,3,0,0,0,0,0,0
+10,18,Zone attractiveness Z3,800,240,45,12,8,3,0,0,0,0,0,0
+10,19,Grid reliability Z3,1000,160,45,12,8,3,0,0,0,0,0,0
+10,20,Electricity cost Z3,1000,208,45,12,8,3,0,0,0,0,0,0
+10,21,Capex Z3,1000,256,45,12,8,3,0,0,0,0,0,0
+10,22,Policy incentives,1000,304,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,23,Infrastructure margin Z3,608,360,45,12,8,3,0,0,0,0,0,0
+10,24,Announced pipeline Z3,328,480,55,22,3,3,0,0,0,0,0,0
+10,25,Under construction capacity Z3,664,480,55,22,3,3,0,0,0,0,0,0
+10,26,Operating capacity Z3,1008,480,55,22,3,3,0,0,0,0,0,0
+10,27,Approval delay Z3,344,616,45,12,8,3,0,0,0,0,0,0
+10,28,Equipment lead time,832,376,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,29,Chip and hardware availability,1200,264,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,30,Utilisation of built capacity Z3,1200,360,45,12,8,3,0,0,0,0,0,0
+10,31,Ecosystem maturity Z3,720,656,45,12,8,3,0,0,0,0,0,0
+10,32,Skilled workforce Z3,944,656,45,12,8,3,0,0,0,0,0,0
+10,33,Gujarat operating capacity,1224,608,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,34,Zone share of capacity Z3,1424,608,45,12,8,3,0,0,0,0,0,0
+1,35,1,24,4,0,0,22,0,0,0,-1--1--1,,1|(264,480)|
+12,36,48,120,480,10,8,0,3,0,0,-1,0,0,0
+1,37,1,36,100,0,0,22,0,0,0,-1--1--1,,1|(160,480)|
+1,38,3,25,4,0,0,22,0,0,0,-1--1--1,,1|(580,480)|
+1,39,3,24,100,0,0,22,0,0,0,-1--1--1,,1|(412,480)|
+1,40,5,26,4,0,0,22,0,0,0,-1--1--1,,1|(920,480)|
+1,41,5,25,100,0,0,22,0,0,0,-1--1--1,,1|(748,480)|
+12,42,48,1280,480,10,8,0,3,0,0,-1,0,0,0
+1,43,7,42,4,0,0,22,0,0,0,-1--1--1,,1|(1232,480)|
+1,44,7,26,100,0,0,22,0,0,0,-1--1--1,,1|(1096,480)|
+1,45,18,12,0,0,43,0,0,64,0,-1--1--1,,1|(731,155)|
+1,46,11,12,0,0,45,0,0,64,0,-1--1--1,,1|(548,110)|
+1,47,14,15,0,0,43,0,0,64,0,-1--1--1,,1|(452,214)|
+1,48,12,15,0,0,43,0,0,64,0,-1--1--1,,1|(632,140)|
+1,49,15,16,0,0,43,0,0,64,0,-1--1--1,,1|(541,209)|
+1,50,26,16,0,0,45,0,0,64,0,-1--1--1,,1|(749,327)|
+1,51,25,16,0,0,45,0,0,64,0,-1--1--1,,1|(570,361)|
+1,52,16,17,0,0,43,0,0,64,0,-1--1--1,,1|(354,284)|
+1,53,18,17,0,0,43,0,0,64,0,-1--1--1,,1|(541,341)|
+1,54,17,1,0,0,43,0,0,64,0,-1--1--1,,1|(232,408)|
+1,55,27,3,0,0,45,0,0,64,0,-1--1--1,,1|(454,586)|
+1,56,23,3,0,0,43,0,0,64,0,-1--1--1,,1|(542,411)|
+1,57,3,27,0,0,43,0,0,64,0,-1--1--1,,1|(386,510)|
+1,58,26,27,0,0,45,0,0,64,0,-1--1--1,,1|(676,548)|
+1,59,23,18,0,0,43,0,0,64,0,-1--1--1,,1|(713,315)|
+1,60,19,18,0,0,43,0,0,64,0,-1--1--1,,1|(893,184)|
+1,61,20,18,0,0,45,0,0,64,0,-1--1--1,,1|(897,208)|
+1,62,21,18,0,0,45,0,0,64,0,-1--1--1,,1|(901,232)|
+1,63,31,18,0,0,43,0,0,64,0,-1--1--1,,1|(739,444)|
+1,64,32,31,0,0,43,0,0,64,0,-1--1--1,,1|(832,656)|
+1,65,26,31,0,0,43,0,0,64,0,-1--1--1,,1|(864,568)|
+1,66,26,32,0,0,43,0,0,64,0,-1--1--1,,1|(976,568)|
+1,67,22,18,0,0,43,0,0,64,0,-1--1--1,,1|(905,256)|
+1,68,29,30,0,0,43,0,0,64,0,-1--1--1,,1|(1192,312)|
+1,69,26,30,0,0,45,0,0,64,0,-1--1--1,,1|(1122,448)|
+1,70,30,17,0,0,43,0,0,64,0,-1--1--1,,1|(734,235)|
+1,71,28,5,0,0,45,0,0,64,0,-1--1--1,,1|(823,428)|
+1,72,3,5,0,0,43,0,0,64,0,-1--1--1,,1|(664,372)|
+1,73,26,34,0,0,43,0,0,64,0,-1--1--1,,1|(1205,577)|
+1,74,33,34,0,0,45,0,0,64,0,-1--1--1,,1|(1324,624)|
+*Z4 Central Gujarat - Pipeline
+$192-192-192,0,Times New Roman|12||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,100,0
+11,1,0,200,480,6,8,34,3,0,0,1,0,0,0
+10,2,Announcements Z4,200,502,45,12,40,3,0,0,-1,0,0,0
+11,3,0,496,480,6,8,34,3,0,0,1,0,0,0
+10,4,Construction starts Z4,496,502,45,12,40,3,0,0,-1,0,0,0
+11,5,0,832,480,6,8,34,3,0,0,1,0,0,0
+10,6,Commissioning Z4,832,502,45,12,40,3,0,0,-1,0,0,0
+11,7,0,1184,480,6,8,34,3,0,0,1,0,0,0
+10,8,Retirement and refresh Z4,1184,502,45,12,40,3,0,0,-1,0,0,0
+10,9,Rest of India attractiveness,88,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,10,Gujarat share of national intake,264,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,11,Gujarat attractiveness,456,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,12,Zone share of intake Z4,640,96,45,12,8,3,0,0,0,0,0,0
+10,13,Digital demand,88,184,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,14,Gujarat intake,264,184,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,15,Zone allocated demand Z4,640,184,45,12,8,3,0,0,0,0,0,0
+10,16,Capacity gap Z4,456,264,45,12,8,3,0,0,0,0,0,0
+10,17,Investor interest Z4,264,336,45,12,8,3,0,0,0,0,0,0
+10,18,Zone attractiveness Z4,800,240,45,12,8,3,0,0,0,0,0,0
+10,19,Grid reliability Z4,1000,160,45,12,8,3,0,0,0,0,0,0
+10,20,Electricity cost Z4,1000,208,45,12,8,3,0,0,0,0,0,0
+10,21,Capex Z4,1000,256,45,12,8,3,0,0,0,0,0,0
+10,22,Policy incentives,1000,304,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,23,Infrastructure margin Z4,608,360,45,12,8,3,0,0,0,0,0,0
+10,24,Announced pipeline Z4,328,480,55,22,3,3,0,0,0,0,0,0
+10,25,Under construction capacity Z4,664,480,55,22,3,3,0,0,0,0,0,0
+10,26,Operating capacity Z4,1008,480,55,22,3,3,0,0,0,0,0,0
+10,27,Approval delay Z4,344,616,45,12,8,3,0,0,0,0,0,0
+10,28,Equipment lead time,832,376,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,29,Chip and hardware availability,1200,264,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,30,Utilisation of built capacity Z4,1200,360,45,12,8,3,0,0,0,0,0,0
+10,31,Ecosystem maturity Z4,720,656,45,12,8,3,0,0,0,0,0,0
+10,32,Skilled workforce Z4,944,656,45,12,8,3,0,0,0,0,0,0
+10,33,Gujarat operating capacity,1224,608,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,34,Zone share of capacity Z4,1424,608,45,12,8,3,0,0,0,0,0,0
+1,35,1,24,4,0,0,22,0,0,0,-1--1--1,,1|(264,480)|
+12,36,48,120,480,10,8,0,3,0,0,-1,0,0,0
+1,37,1,36,100,0,0,22,0,0,0,-1--1--1,,1|(160,480)|
+1,38,3,25,4,0,0,22,0,0,0,-1--1--1,,1|(580,480)|
+1,39,3,24,100,0,0,22,0,0,0,-1--1--1,,1|(412,480)|
+1,40,5,26,4,0,0,22,0,0,0,-1--1--1,,1|(920,480)|
+1,41,5,25,100,0,0,22,0,0,0,-1--1--1,,1|(748,480)|
+12,42,48,1280,480,10,8,0,3,0,0,-1,0,0,0
+1,43,7,42,4,0,0,22,0,0,0,-1--1--1,,1|(1232,480)|
+1,44,7,26,100,0,0,22,0,0,0,-1--1--1,,1|(1096,480)|
+1,45,18,12,0,0,43,0,0,64,0,-1--1--1,,1|(731,155)|
+1,46,11,12,0,0,45,0,0,64,0,-1--1--1,,1|(548,110)|
+1,47,14,15,0,0,43,0,0,64,0,-1--1--1,,1|(452,214)|
+1,48,12,15,0,0,43,0,0,64,0,-1--1--1,,1|(632,140)|
+1,49,15,16,0,0,43,0,0,64,0,-1--1--1,,1|(541,209)|
+1,50,26,16,0,0,45,0,0,64,0,-1--1--1,,1|(749,327)|
+1,51,25,16,0,0,45,0,0,64,0,-1--1--1,,1|(570,361)|
+1,52,16,17,0,0,43,0,0,64,0,-1--1--1,,1|(354,284)|
+1,53,18,17,0,0,43,0,0,64,0,-1--1--1,,1|(541,341)|
+1,54,17,1,0,0,43,0,0,64,0,-1--1--1,,1|(232,408)|
+1,55,27,3,0,0,45,0,0,64,0,-1--1--1,,1|(454,586)|
+1,56,23,3,0,0,43,0,0,64,0,-1--1--1,,1|(542,411)|
+1,57,3,27,0,0,43,0,0,64,0,-1--1--1,,1|(386,510)|
+1,58,26,27,0,0,45,0,0,64,0,-1--1--1,,1|(676,548)|
+1,59,23,18,0,0,43,0,0,64,0,-1--1--1,,1|(713,315)|
+1,60,19,18,0,0,43,0,0,64,0,-1--1--1,,1|(893,184)|
+1,61,20,18,0,0,45,0,0,64,0,-1--1--1,,1|(897,208)|
+1,62,21,18,0,0,45,0,0,64,0,-1--1--1,,1|(901,232)|
+1,63,31,18,0,0,43,0,0,64,0,-1--1--1,,1|(739,444)|
+1,64,32,31,0,0,43,0,0,64,0,-1--1--1,,1|(832,656)|
+1,65,26,31,0,0,43,0,0,64,0,-1--1--1,,1|(864,568)|
+1,66,26,32,0,0,43,0,0,64,0,-1--1--1,,1|(976,568)|
+1,67,22,18,0,0,43,0,0,64,0,-1--1--1,,1|(905,256)|
+1,68,29,30,0,0,43,0,0,64,0,-1--1--1,,1|(1192,312)|
+1,69,26,30,0,0,45,0,0,64,0,-1--1--1,,1|(1122,448)|
+1,70,30,17,0,0,43,0,0,64,0,-1--1--1,,1|(734,235)|
+1,71,28,5,0,0,45,0,0,64,0,-1--1--1,,1|(823,428)|
+1,72,3,5,0,0,43,0,0,64,0,-1--1--1,,1|(664,372)|
+1,73,26,34,0,0,43,0,0,64,0,-1--1--1,,1|(1205,577)|
+1,74,33,34,0,0,45,0,0,64,0,-1--1--1,,1|(1324,624)|
+*Z5 South Gujarat - Pipeline
+$192-192-192,0,Times New Roman|12||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,100,0
+11,1,0,200,480,6,8,34,3,0,0,1,0,0,0
+10,2,Announcements Z5,200,502,45,12,40,3,0,0,-1,0,0,0
+11,3,0,496,480,6,8,34,3,0,0,1,0,0,0
+10,4,Construction starts Z5,496,502,45,12,40,3,0,0,-1,0,0,0
+11,5,0,832,480,6,8,34,3,0,0,1,0,0,0
+10,6,Commissioning Z5,832,502,45,12,40,3,0,0,-1,0,0,0
+11,7,0,1184,480,6,8,34,3,0,0,1,0,0,0
+10,8,Retirement and refresh Z5,1184,502,45,12,40,3,0,0,-1,0,0,0
+10,9,Rest of India attractiveness,88,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,10,Gujarat share of national intake,264,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,11,Gujarat attractiveness,456,96,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,12,Zone share of intake Z5,640,96,45,12,8,3,0,0,0,0,0,0
+10,13,Digital demand,88,184,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,14,Gujarat intake,264,184,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,15,Zone allocated demand Z5,640,184,45,12,8,3,0,0,0,0,0,0
+10,16,Capacity gap Z5,456,264,45,12,8,3,0,0,0,0,0,0
+10,17,Investor interest Z5,264,336,45,12,8,3,0,0,0,0,0,0
+10,18,Zone attractiveness Z5,800,240,45,12,8,3,0,0,0,0,0,0
+10,19,Grid reliability Z5,1000,160,45,12,8,3,0,0,0,0,0,0
+10,20,Electricity cost Z5,1000,208,45,12,8,3,0,0,0,0,0,0
+10,21,Capex Z5,1000,256,45,12,8,3,0,0,0,0,0,0
+10,22,Policy incentives,1000,304,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,23,Infrastructure margin Z5,608,360,45,12,8,3,0,0,0,0,0,0
+10,24,Announced pipeline Z5,328,480,55,22,3,3,0,0,0,0,0,0
+10,25,Under construction capacity Z5,664,480,55,22,3,3,0,0,0,0,0,0
+10,26,Operating capacity Z5,1008,480,55,22,3,3,0,0,0,0,0,0
+10,27,Approval delay Z5,344,616,45,12,8,3,0,0,0,0,0,0
+10,28,Equipment lead time,832,376,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,29,Chip and hardware availability,1200,264,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,30,Utilisation of built capacity Z5,1200,360,45,12,8,3,0,0,0,0,0,0
+10,31,Ecosystem maturity Z5,720,656,45,12,8,3,0,0,0,0,0,0
+10,32,Skilled workforce Z5,944,656,45,12,8,3,0,0,0,0,0,0
+10,33,Gujarat operating capacity,1224,608,45,12,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|12||128-128-128
+10,34,Zone share of capacity Z5,1424,608,45,12,8,3,0,0,0,0,0,0
+1,35,1,24,4,0,0,22,0,0,0,-1--1--1,,1|(264,480)|
+12,36,48,120,480,10,8,0,3,0,0,-1,0,0,0
+1,37,1,36,100,0,0,22,0,0,0,-1--1--1,,1|(160,480)|
+1,38,3,25,4,0,0,22,0,0,0,-1--1--1,,1|(580,480)|
+1,39,3,24,100,0,0,22,0,0,0,-1--1--1,,1|(412,480)|
+1,40,5,26,4,0,0,22,0,0,0,-1--1--1,,1|(920,480)|
+1,41,5,25,100,0,0,22,0,0,0,-1--1--1,,1|(748,480)|
+12,42,48,1280,480,10,8,0,3,0,0,-1,0,0,0
+1,43,7,42,4,0,0,22,0,0,0,-1--1--1,,1|(1232,480)|
+1,44,7,26,100,0,0,22,0,0,0,-1--1--1,,1|(1096,480)|
+1,45,18,12,0,0,43,0,0,64,0,-1--1--1,,1|(731,155)|
+1,46,11,12,0,0,45,0,0,64,0,-1--1--1,,1|(548,110)|
+1,47,14,15,0,0,43,0,0,64,0,-1--1--1,,1|(452,214)|
+1,48,12,15,0,0,43,0,0,64,0,-1--1--1,,1|(632,140)|
+1,49,15,16,0,0,43,0,0,64,0,-1--1--1,,1|(541,209)|
+1,50,26,16,0,0,45,0,0,64,0,-1--1--1,,1|(749,327)|
+1,51,25,16,0,0,45,0,0,64,0,-1--1--1,,1|(570,361)|
+1,52,16,17,0,0,43,0,0,64,0,-1--1--1,,1|(354,284)|
+1,53,18,17,0,0,43,0,0,64,0,-1--1--1,,1|(541,341)|
+1,54,17,1,0,0,43,0,0,64,0,-1--1--1,,1|(232,408)|
+1,55,27,3,0,0,45,0,0,64,0,-1--1--1,,1|(454,586)|
+1,56,23,3,0,0,43,0,0,64,0,-1--1--1,,1|(542,411)|
+1,57,3,27,0,0,43,0,0,64,0,-1--1--1,,1|(386,510)|
+1,58,26,27,0,0,45,0,0,64,0,-1--1--1,,1|(676,548)|
+1,59,23,18,0,0,43,0,0,64,0,-1--1--1,,1|(713,315)|
+1,60,19,18,0,0,43,0,0,64,0,-1--1--1,,1|(893,184)|
+1,61,20,18,0,0,45,0,0,64,0,-1--1--1,,1|(897,208)|
+1,62,21,18,0,0,45,0,0,64,0,-1--1--1,,1|(901,232)|
+1,63,31,18,0,0,43,0,0,64,0,-1--1--1,,1|(739,444)|
+1,64,32,31,0,0,43,0,0,64,0,-1--1--1,,1|(832,656)|
+1,65,26,31,0,0,43,0,0,64,0,-1--1--1,,1|(864,568)|
+1,66,26,32,0,0,43,0,0,64,0,-1--1--1,,1|(976,568)|
+1,67,22,18,0,0,43,0,0,64,0,-1--1--1,,1|(905,256)|
+1,68,29,30,0,0,43,0,0,64,0,-1--1--1,,1|(1192,312)|
+1,69,26,30,0,0,45,0,0,64,0,-1--1--1,,1|(1122,448)|
+1,70,30,17,0,0,43,0,0,64,0,-1--1--1,,1|(734,235)|
+1,71,28,5,0,0,45,0,0,64,0,-1--1--1,,1|(823,428)|
+1,72,3,5,0,0,43,0,0,64,0,-1--1--1,,1|(664,372)|
+1,73,26,34,0,0,43,0,0,64,0,-1--1--1,,1|(1205,577)|
+1,74,33,34,0,0,45,0,0,64,0,-1--1--1,,1|(1324,624)|
+///---\\\
+:L<%^E!@
+1:Current.vdfx
+4:Time
+5:Gujarat operating capacity
+9:Current
+19:100,0
+24:2026
+25:2036
+26:2036
